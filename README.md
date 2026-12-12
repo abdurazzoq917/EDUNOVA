@@ -71,6 +71,7 @@ EDUNOVA/
 │   │   │   ├── (site)/          # public marketing + content pages
 │   │   │   ├── (auth)/          # login / register
 │   │   │   ├── layout.tsx       # <html>, fonts, providers, metadata
+│   │   │   ├── [...rest]/       # catch-all → localized 404
 │   │   │   └── not-found.tsx    # localized 404
 │   │   ├── globals.css          # design tokens, base styles, utilities
 │   │   ├── sitemap.ts robots.ts manifest.ts icon.svg apple-icon.png

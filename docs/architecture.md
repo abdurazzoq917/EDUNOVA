@@ -66,6 +66,30 @@ app/[locale]/(auth)/...   → standalone auth shell (no marketing footer)
 
 Route groups let each surface own its chrome without affecting URLs.
 
+### Not-found handling
+
+Unknown paths under a locale are caught by `app/[locale]/[...rest]/page.tsx`,
+which calls `notFound()`. That renders the translated `app/[locale]/not-found.tsx`
+inside the locale layout, so a 404 keeps the header, footer, theme and language —
+instead of Next.js's unstyled built-in page (which has no locale and no `lang`
+attribute). The response still carries HTTP **404** and `noindex`.
+
+```tsx
+// app/[locale]/[...rest]/page.tsx
+export default function CatchAllPage(): never {
+  notFound();
+}
+```
+
+Because a 404 is inherently dynamic, Next streams it: the first paint may be an
+empty document for a few milliseconds before the 404 UI hydrates. The status code,
+title and `noindex` meta are correct from the first byte. With JavaScript disabled
+the body stays empty — acceptable here, since the whole App Router site is a JS
+application and 404s are excluded from indexing.
+
+Static assets (`/_next`, files with extensions) bypass the middleware and the
+catch-all, so missing assets still return a plain 404 rather than a page.
+
 ## 4. Component layers
 
 ```
@@ -161,3 +185,5 @@ and translations; `features/` owns form state and validation.
 | Demo data lives in `lib/academy.ts`, copy in locales | Keeps demo content translatable and clearly separable from future CMS/API data |
 | Honest "not configured" auth | Never simulate success; sets correct expectations before Phase 3 |
 | `mailto:` contact | Zero infrastructure, no silent data collection, no fake form endpoint |
+| Catch-all 404 inside the locale segment | Keeps 404 branded and translated; the built-in page has no locale context |
+| No explicit `robots` in the root metadata | Lets Next.js inject `noindex` on 404 responses automatically |
