@@ -1,0 +1,665 @@
+{
+  "meta": {
+    "title": "EDUNOVA — Aqlliroq o‘rganing. Kelajagingizni quring.",
+    "description": "Sun’iy intellekt ta’limi, dasturlash, robototexnika va aqlli maktab boshqaruvini yagona platformada birlashtirgan ta’lim ekotizimi."
+  },
+  "common": {
+    "preview": "Interfeys ko‘rinishi",
+    "demo": "Demo",
+    "demoContent": "Demo kontent",
+    "close": "Yopish",
+    "backHome": "Bosh sahifaga qaytish",
+    "learnMore": "Batafsil",
+    "skipToContent": "Asosiy kontentga o‘tish",
+    "roles": {
+      "student": "O‘quvchi",
+      "teacher": "O‘qituvchi",
+      "school": "Maktab",
+      "admin": "Super admin"
+    }
+  },
+  "nav": {
+    "features": "Imkoniyatlar",
+    "academy": "Akademiya",
+    "robotics": "Robototexnika",
+    "about": "Biz haqimizda",
+    "faq": "Savollar",
+    "login": "Kirish",
+    "getStarted": "Boshlash",
+    "menu": "Menyuni ochish",
+    "close": "Menyuni yopish"
+  },
+  "theme": {
+    "label": "Mavzu",
+    "light": "Yorug‘",
+    "dark": "Qorong‘i",
+    "system": "Tizim"
+  },
+  "language": {
+    "label": "Til"
+  },
+  "hero": {
+    "badge": "Zamonaviy ta’lim uchun yagona ekotizim",
+    "titleLine1": "Aqlliroq o‘rganing.",
+    "titleLine2": "Kelajagingizni quring.",
+    "description": "EDUNOVA sun’iy intellekt ta’limi, dasturlash, robototexnika va aqlli maktab boshqaruvini bitta qulay va bog‘langan platformada jamlaydi.",
+    "primary": "EDUNOVA bilan tanishing",
+    "secondary": "Boshlash",
+    "audienceLabel": "Butun jamoa uchun bitta akkaunt",
+    "audience": {
+      "students": "O‘quvchilar",
+      "teachers": "O‘qituvchilar",
+      "schools": "Maktablar",
+      "admins": "Administratorlar"
+    },
+    "languages": "O‘zbek · Rus · Ingliz"
+  },
+  "preview": {
+    "app": "app.edunova.uz",
+    "badge": "Ko‘rinish",
+    "date": "Dushanba, 14-dekabr",
+    "search": "Qidirish",
+    "aiBadge": "AI",
+    "nav": {
+      "dashboard": "Umumiy",
+      "ai": "AI repetitor",
+      "courses": "Kurslar",
+      "robotics": "Robototexnika",
+      "tests": "Testlar"
+    },
+    "greeting": "Xayrli tong",
+    "greetingSub": "Bu sizning o‘quv umumiy ko‘rinishingiz.",
+    "stats": {
+      "courses": "Davom etayotgan kurslar",
+      "nextLesson": "Keyingi dars",
+      "streak": "O‘quv seriyasi"
+    },
+    "statsValue": {
+      "courses": "3",
+      "nextLesson": "Bugun · 16:00",
+      "streak": "5 kun"
+    },
+    "coursesTitle": "O‘qishni davom ettirish",
+    "courseTitle": "Python asoslari",
+    "courseMeta": "2-modul · 4-dars",
+    "progress": "62% bajarildi",
+    "continue": "Davom etish",
+    "aiTitle": "AI o‘quv yordamchisi",
+    "aiQuestion": "Sikllarni oddiy misolda tushuntir.",
+    "aiAnswer": "Sikl kod blokini takrorlaydi. 1 dan 3 gacha sonlarni chiqaradigan for siklidan boshlang.",
+    "aiPlaceholder": "Darsingiz haqida savol bering…",
+    "activityTitle": "Yaqinlashayotgan",
+    "activityItem": "Amaliy test · Python asoslari",
+    "activityMeta": "Ertaga · 10 savol",
+    "badgeLabel": "Illustrativ ma’lumot"
+  },
+  "features": {
+    "eyebrow": "Platforma",
+    "title": "Bitta ekotizim. Ta’limning barcha qatlamlari.",
+    "description": "Zamonaviy maktablar qanday o‘qitishi, baholashi va rivojlanishini qamrab oluvchi to‘rtta bog‘langan modul.",
+    "items": {
+      "ai": {
+        "title": "AI ta’lim",
+        "description": "O‘quvchi ayni paytda o‘rganayotgan darsga tayangan holda tushuntiradigan, test tuzadigan va reja tayyorlaydigan o‘quv hamkori.",
+        "points": [
+          "AI repetitor",
+          "Amaliy testlar",
+          "Shaxsiy o‘quv rejasi"
+        ]
+      },
+      "it": {
+        "title": "IT va dasturlash",
+        "description": "Python’dagi ilk qadamlardan veb-dasturlash va informatika asoslarigacha tuzilgan yo‘nalishlar.",
+        "points": [
+          "Python va JavaScript",
+          "Veb asoslari",
+          "Informatika"
+        ]
+      },
+      "robotics": {
+        "title": "Robototexnika laboratoriyasi",
+        "description": "Arduino, elektronika va sensorlar yo‘naltirilgan tajribalar hamda yig‘iladigan loyihalar orqali o‘rgatiladi.",
+        "points": [
+          "Arduino va sensorlar",
+          "Yo‘naltirilgan loyihalar",
+          "O‘quvchi portfoliosi"
+        ]
+      },
+      "school": {
+        "title": "Aqlli maktab",
+        "description": "Sinflar, davomat, topshiriqlar va hisobotlar o‘qituvchi hamda administrator uchun bitta ish maydonida.",
+        "points": [
+          "Sinflar va davomat",
+          "Topshiriqlar va baholar",
+          "Maktab analitikasi"
+        ]
+      }
+    },
+    "extrasLabel": "Shuningdek",
+    "modulesBadge": "4 modul · 1 platforma",
+    "extras": [
+      "Testlar va imtihonlar",
+      "Taraqqiyotni kuzatish",
+      "Jamiyat",
+      "Telegram hamrohi"
+    ]
+  },
+  "ai": {
+    "eyebrow": "EDUNOVA AI",
+    "title": "Faqat javob bermaydigan, o‘rgatadigan o‘quv hamkori.",
+    "description": "Savol bering, mavzu bo‘yicha mashq qiling yoki hafta rejasini tuzing. Har bir AI vositasi tushunishni shakllantirish uchun yaratilgan va o‘quvchi o‘rganayotgan fanlar doirasida ishlaydi.",
+    "badge": "Interfeys ko‘rinishi",
+    "tabs": {
+      "tutor": {
+        "label": "AI repetitor",
+        "description": "Tushunchalarni o‘quvchi darajasida bosqichma-bosqich tushuntiradi."
+      },
+      "quiz": {
+        "label": "AI test",
+        "description": "Istalgan mavzu va qiyinchilik darajasi uchun amaliy savollar yaratadi."
+      },
+      "plan": {
+        "label": "O‘quv rejasi",
+        "description": "Mavjud vaqtga mos, real haftalik reja tuzadi."
+      },
+      "explainer": {
+        "label": "Tushuntirgich",
+        "description": "Kod va formulalarni oddiy tilga o‘giradi."
+      }
+    },
+    "panel": {
+      "student": "O‘quvchi",
+      "assistant": "EDUNOVA AI",
+      "tutor": {
+        "question": "Nega sikl uchta sondan keyin to‘xtayapti?",
+        "answerTitle": "Sizning siklingiz to‘g‘ri ishlayapti.",
+        "steps": [
+          "`range(1, 4)` 1 dan boshlanadi va 4 dan oldin to‘xtaydi.",
+          "Sikl tanasi har bir qiymat uchun bir marta ishlaydi: 1, 2, 3.",
+          "Agar to‘rtta son kerak bo‘lsa, `range(1, 5)` dan foydalaning."
+        ],
+        "note": "Diapazonni o‘zgartirib, kodni ishga tushirishdan oldin natijani taxmin qilib ko‘ring."
+      },
+      "quiz": {
+        "title": "Python asoslari · Amaliy to‘plam",
+        "meta": "10 savol · O‘rta",
+        "question": "Qaysi ma’lumot turi tartiblangan va o‘zgaruvchan to‘plamni saqlaydi?",
+        "options": [
+          "Tuple",
+          "List",
+          "String",
+          "Integer"
+        ],
+        "footer": "Javoblar amaliy to‘plamni topshirmaguningizcha yashiriladi."
+      },
+      "plan": {
+        "title": "Python’da haftangiz",
+        "meta": "4 mashg‘ulot · har biri 45 daqiqa",
+        "items": [
+          {
+            "day": "Du",
+            "title": "O‘zgaruvchilar va ma’lumot turlari",
+            "meta": "Dars + 5 amaliy topshiriq"
+          },
+          {
+            "day": "Se",
+            "title": "Shart operatorlari",
+            "meta": "Amaliy test · 10 savol"
+          },
+          {
+            "day": "Pa",
+            "title": "Sikllar",
+            "meta": "Dars + mini loyiha"
+          },
+          {
+            "day": "Sh",
+            "title": "Takrorlash",
+            "meta": "Aralash amaliy to‘plam"
+          }
+        ],
+        "footer": "Rejalar darslar bajarilishiga qarab moslashadi."
+      },
+      "explainer": {
+        "title": "Bu funksiya nima qiladi",
+        "codeTitle": "misol.py",
+        "body": "Bu funksiya salomlashuv matnini qaytaradi. `name` parametri matn bo‘lishi kutiladi va f-string uni xabarga qo‘shadi.",
+        "points": [
+          "`def` funksiyani yaratadi.",
+          "`return` qiymatni chaqiruvchiga qaytaradi."
+        ]
+      }
+    },
+    "placeholder": "Darsingiz haqida savol bering…",
+    "disclaimer": "AI javoblari ta’limiy yo‘naltma hisoblanadi. O‘quv dasturi va asl manbalar doim ustuvor."
+  },
+  "academy": {
+    "eyebrow": "EDUNOVA Akademiyasi",
+    "title": "Haqiqiy ko‘nikmalar uchun tuzilgan o‘quv dasturi.",
+    "description": "Asoslardan boshlang, so‘ng nima yaratish mumkinligini ko‘rsatadigan loyihalarga o‘ting.",
+    "demoNotice": "Quyidagi kurslar ushbu ko‘rinish uchun namunaviy demo kontent. To‘liq o‘quv dasturlari tasdiqlangan o‘qituvchilar tomonidan e’lon qilinadi.",
+    "demoBadge": "Demo dastur",
+    "categories": {
+      "all": "Barcha yo‘nalishlar",
+      "programming": "Dasturlash",
+      "web": "Veb",
+      "ai": "Sun’iy intellekt",
+      "robotics": "Robototexnika",
+      "languages": "Tillar",
+      "math": "Matematika",
+      "electronics": "Elektronika"
+    },
+    "levels": {
+      "beginner": "Boshlang‘ich",
+      "intermediate": "O‘rta",
+      "advanced": "Ilg‘or"
+    },
+    "lessons": "{count} dars",
+    "hours": "{hours} soat",
+    "viewCatalog": "Katalogni ko‘rish",
+    "courses": {
+      "python-basics": {
+        "title": "Python asoslari",
+        "summary": "Kodga ilk qadamlar: o‘zgaruvchilar, mantiq, sikllar va kichik dasturlar."
+      },
+      "web-foundations": {
+        "title": "Veb asoslari",
+        "summary": "Aniq va moslashuvchan interfeyslar uchun semantik HTML va zamonaviy CSS."
+      },
+      "ai-foundations": {
+        "title": "AI asoslari",
+        "summary": "Modellar qanday o‘rganadi, qayerda xato qiladi va ulardan mas’uliyat bilan qanday foydalanish kerak."
+      },
+      "arduino-starter": {
+        "title": "Arduino start laboratoriyasi",
+        "summary": "Birinchi sxemalarni ulang, sensorlarni o‘qing va real komponentlarni boshqaring."
+      },
+      "english-communication": {
+        "title": "Ingliz tilida muloqot",
+        "summary": "Maktab, o‘qish va texnologiya uchun amaliy so‘zlashuv va yozuv."
+      },
+      "math-logic": {
+        "title": "Matematika va mantiq",
+        "summary": "Masala yechish, funksiyalar va algoritmlar ortidagi fikrlash."
+      },
+      "javascript-path": {
+        "title": "Amaliy JavaScript",
+        "summary": "Interaktiv sahifalar, hodisalar va zamonaviy ilovalar asoslari."
+      },
+      "electronics-lab": {
+        "title": "Elektronika laboratoriyasi",
+        "summary": "Kuchlanish, tok, komponentlar va breadboard’da xavfsiz prototiplash."
+      }
+    }
+  },
+  "academyPage": {
+    "metaTitle": "Akademiya katalogi",
+    "metaDescription": "Dasturlash, veb, sun’iy intellekt, robototexnika va maktab fanlari bo‘yicha EDUNOVA Akademiyasi demo katalogi.",
+    "eyebrow": "Akademiya",
+    "title": "O‘quv katalogini o‘rganing.",
+    "description": "EDUNOVA qaysi yo‘nalishlar atrofida qurilganining namunasi. Har bir o‘quv yo‘li qayerdan boshlanishini ko‘rish uchun yo‘nalish bo‘yicha filtrlang.",
+    "demoNotice": "Bu joriy ko‘rinish uchun demo katalog. Kurs kontenti, darslar va yozilish hali ishga tushmagan.",
+    "filterLabel": "Yo‘nalish bo‘yicha filtr",
+    "resultCount": "{count} kurs",
+    "empty": "Bu yo‘nalishda hozircha kurs yo‘q.",
+    "emptyCta": "Barcha kurslarni ko‘rsatish"
+  },
+  "robotics": {
+    "eyebrow": "EDUNOVA Robototexnika",
+    "title": "Yig‘ing. Ulang. Dasturlang.",
+    "description": "Robototexnika o‘quvchi komponentlarni qo‘liga olganda, aniq qo‘llanmaga ergashganda va kodini real narsani harakatga keltirganda tushunarli bo‘ladi.",
+    "pathLabel": "O‘quv yo‘li",
+    "path": [
+      {
+        "title": "Asoslar",
+        "description": "Elektr, xavfsizlik va robot qanday yig‘ilishi."
+      },
+      {
+        "title": "Elektronika",
+        "description": "Breadboard, rezistorlar, sensorlar va motorlar."
+      },
+      {
+        "title": "Arduino",
+        "description": "Kirishlarni o‘qish, sketch yozish va chiqishlarni boshqarish."
+      },
+      {
+        "title": "Loyihalar",
+        "description": "Ishlaydigan qurilmani rejalashtirish, hujjatlashtirish va taqdim etish."
+      }
+    ],
+    "projectsLabel": "Demo loyihalar kutubxonasi",
+    "demoNotice": "Loyiha qo‘llanmalari ushbu ko‘rinish uchun namunaviy kontent.",
+    "projects": {
+      "line-follower": {
+        "title": "Chiziq bo‘ylab yuruvchi robot",
+        "description": "Kichik roamerni qorong‘i chiziqda ushlab turish uchun ikkita IR sensordan foydalaning.",
+        "level": "O‘rta",
+        "steps": "6 yo‘naltirilgan qadam",
+        "components": [
+          "Arduino Uno",
+          "IR sensorlar",
+          "Motor drayveri"
+        ]
+      },
+      "rover": {
+        "title": "To‘siqni sezuvchi rover",
+        "description": "Ultrasonik sensor qo‘shing va qachon burilish, kutish yoki orqaga qaytishni aniqlang.",
+        "level": "Boshlang‘ich",
+        "steps": "5 yo‘naltirilgan qadam",
+        "components": [
+          "Ultrasonik sensor",
+          "Servo",
+          "Shassi"
+        ]
+      }
+    },
+    "cta": "Robototexnika kurslarini ko‘rish",
+    "componentsLabel": "Komponentlar"
+  },
+  "how": {
+    "eyebrow": "Qanday ishlaydi",
+    "title": "Birinchi darsdan haqiqiy natijagacha aniq yo‘l.",
+    "description": "EDUNOVA bosqichma-bosqich qurilgan, shunda o‘quvchi hech qachon bo‘sh boshqaruv paneliga tushib qolmaydi.",
+    "steps": [
+      {
+        "title": "Akkaunt yarating",
+        "description": "Bir daqiqada ro‘yxatdan o‘ting va o‘zingizga mos profilni tanlang."
+      },
+      {
+        "title": "Yo‘nalishni tanlang",
+        "description": "Dasturlash, AI, robototexnika yoki maktab fanlaridan boshlang."
+      },
+      {
+        "title": "O‘rganing va mashq qiling",
+        "description": "Qisqa darslar, amaliy topshiriqlar va kerak bo‘lganda AI yordamchisi."
+      },
+      {
+        "title": "Taraqqiyotni kuzating",
+        "description": "Natijalar, davomat va keyingi qadamlar bir joyda."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Aqlliroq o‘rganishga tayyormisiz?",
+    "description": "EDUNOVA’ga o‘quvchi, o‘qituvchi yoki maktab sifatida qo‘shiling. Bitta darsdan boshlang — yoki butun sinfingizni olib keling.",
+    "primary": "Akkaunt yaratish",
+    "secondary": "Jamoa bilan bog‘lanish",
+    "note": "O‘zbek, rus va ingliz tillari. Har qanday qurilmada ishlaydi."
+  },
+  "footer": {
+    "tagline": "O‘quvchilar, o‘qituvchilar va maktablar uchun aqlli ta’lim ekotizimi.",
+    "platform": "Platforma",
+    "company": "Kompaniya",
+    "legal": "Huquqiy",
+    "links": {
+      "features": "Imkoniyatlar",
+      "ai": "EDUNOVA AI",
+      "academy": "Akademiya",
+      "robotics": "Robototexnika laboratoriyasi",
+      "about": "Biz haqimizda",
+      "faq": "Savollar",
+      "contact": "Bog‘lanish",
+      "privacy": "Maxfiylik siyosati",
+      "terms": "Foydalanish shartlari"
+    },
+    "languageLabel": "Til",
+    "rights": "© {year} EDUNOVA. Barcha huquqlar himoyalangan.",
+    "builtNote": "Zamonaviy sinflar uchun yaratilgan."
+  },
+  "auth": {
+    "brand": {
+      "title": "Butun o‘quv yo‘lingiz uchun bitta akkaunt.",
+      "description": "Kurslar, testlar, robototexnika loyihalari va Telegram hamrohingiz — barchasi bog‘langan.",
+      "points": [
+        "O‘quvchi va o‘qituvchi ish maydonlari",
+        "O‘zbek, rus va ingliz tillari",
+        "Veb va Telegram"
+      ]
+    },
+    "login": {
+      "title": "Xush kelibsiz",
+      "subtitle": "O‘qishni davom ettirish uchun kiring.",
+      "email": "Elektron pochta",
+      "password": "Parol",
+      "submit": "Kirish",
+      "remember": "Meni eslab qol",
+      "forgot": "Parolni unutdingizmi?",
+      "noAccount": "EDUNOVA’da yangimisiz?",
+      "createAccount": "Akkaunt yaratish",
+      "show": "Parolni ko‘rsatish",
+      "hide": "Parolni yashirish"
+    },
+    "register": {
+      "title": "Akkauntingizni yarating",
+      "subtitle": "Bepul o‘quvchi yoki o‘qituvchi profili bilan boshlang.",
+      "name": "To‘liq ism",
+      "email": "Elektron pochta",
+      "password": "Parol",
+      "passwordHint": "Kamida 8 ta belgi.",
+      "role": "Men qo‘shilmoqchiman",
+      "roleStudent": "O‘quvchi sifatida",
+      "roleTeacher": "O‘qituvchi sifatida",
+      "terms": "Maxfiylik siyosati va foydalanish shartlariga roziman.",
+      "submit": "Akkaunt yaratish",
+      "hasAccount": "Akkauntingiz bormi?",
+      "signIn": "Kirish"
+    },
+    "validation": {
+      "name": "To‘liq ismingizni kiriting.",
+      "email": "To‘g‘ri elektron pochta manzilini kiriting.",
+      "password": "Kamida 8 ta belgidan foydalaning.",
+      "terms": "Davom etish uchun shartlarni qabul qiling."
+    },
+    "notConfigured": {
+      "title": "Autentifikatsiya hali ulanmagan",
+      "body": "Ushbu ko‘rinish brend, dizayn tizimi va ommaviy saytga qaratilgan. Akkaunt yaratish Supabase sozlamalaridan so‘ng 3-bosqichda yoqiladi. docs/roadmap.md faylini ko‘ring.",
+      "contact": "Jamoa bilan bog‘lanish",
+      "phase": "Supabase sozlanishini talab qiladi"
+    },
+    "demoNote": "Ko‘rinish versiyasi — hozircha akkaunt yaratilmaydi."
+  },
+  "about": {
+    "metaTitle": "EDUNOVA haqida",
+    "metaDescription": "EDUNOVA nima uchun mavjud va platforma qanday aniq, hujjatlashtirilgan bosqichlarda qurilmoqda.",
+    "eyebrow": "Biz haqimizda",
+    "title": "Ta’lim bog‘langan bo‘lishi kerak.",
+    "description": "Ko‘p maktablar darslar, testlar, davomat va muloqot uchun alohida vositalardan foydalanadi. EDUNOVA bu qatlamlarni yagona tizim sifatida ishlatishga qaratilgan ongli urinishdir.",
+    "mission": {
+      "title": "Nega EDUNOVA mavjud",
+      "body1": "O‘quvchi kurs sahifasi, test platformasi, messenjer va qog‘oz jurnal o‘rtasida almashadi. O‘qituvchi bir xil ma’lumotni bir necha joyda takrorlaydi. Administrator hisobotlarining bir-biriga mos kelmasligini ko‘radi.",
+      "body2": "EDUNOVA yagona ishonchli manba atrofida qurilgan: bitta akkaunt, bitta sinf, bitta taraqqiyot — o‘quvchi veb-saytda yoki Telegramda bo‘lishidan qat’i nazar."
+    },
+    "values": {
+      "title": "Biz nimaga ustuvorlik beramiz",
+      "items": [
+        {
+          "title": "Shovqindan ko‘ra aniqlik",
+          "description": "Har bir ekranning bitta vazifasi bor. Yangi imkoniyatdan oldin ortiqcha bezakni olib tashlaymiz."
+        },
+        {
+          "title": "Nazariyadan ko‘ra amaliyot",
+          "description": "Dars o‘quvchi qila oladigan, qura oladigan yoki tushuntira oladigan natija bilan tugaydi."
+        },
+        {
+          "title": "Standart bo‘yicha maxfiylik",
+          "description": "O‘quvchilar voyaga yetmaganlar. Biz minimal ma’lumot yig‘amiz va shaxsiy yozuvlarni hech qachon e’lon qilmaymiz."
+        },
+        {
+          "title": "Avvalo mahalliy",
+          "description": "O‘zbek, rus va ingliz tillari keyingi qo‘shimcha emas, asosiy imkoniyat."
+        }
+      ]
+    },
+    "status": {
+      "eyebrow": "Qurilish holati",
+      "title": "Qayerda ekanligimizning halol ko‘rinishi.",
+      "description": "EDUNOVA bosqichma-bosqich qurilmoqda. Bu ko‘rinish asosga qaratilgan; qolgan qismi hujjatlashtirilgan va jarayonda.",
+      "shippedTitle": "Ushbu versiyada",
+      "liveBadge": "Ishlayapti",
+      "roadmapBadge": "Reja",
+      "contactCta": "Bog‘lanish",
+      "shipped": [
+        "Brend identifikatsiyasi va dizayn tizimi",
+        "Ko‘p tilli ommaviy veb-sayt",
+        "Yorug‘ va qorong‘i mavzular",
+        "Moslashuvchan sahifalar va qulay navigatsiya",
+        "Akademiyaning demo katalogi"
+      ],
+      "nextTitle": "Keyingi qadamlar",
+      "next": [
+        "Akkauntlar, rollar va himoyalangan boshqaruv panellari",
+        "Kurslar, darslar va taraqqiyotni kuzatish",
+        "Testlar, topshiriqlar va maktab boshqaruvi",
+        "Provayderdan mustaqil AI xizmatlari",
+        "Telegram hamrohi va bildirishnomalar"
+      ],
+      "note": "Demo kurs va loyiha kontenti belgilangan va uni jonli o‘quv dasturi sifatida taqdim etish mumkin emas."
+    }
+  },
+  "faq": {
+    "metaTitle": "Ko‘p beriladigan savollar",
+    "metaDescription": "EDUNOVA, tillar, qurilmalar, Telegram hamrohi, demo kontent va maxfiylik haqida javoblar.",
+    "eyebrow": "Savollar",
+    "title": "Savollarga javob.",
+    "description": "EDUNOVA bugun nima ekanligi va hali nima qurilayotgani haqida qisqa javoblar.",
+    "items": [
+      {
+        "q": "EDUNOVA nima?",
+        "a": "EDUNOVA AI ta’limi, dasturlash va robototexnika kurslari, onlayn baholash hamda aqlli maktab boshqaruvini bitta platformada bog‘laydigan ta’lim ekotizimi."
+      },
+      {
+        "q": "Kimlar uchun?",
+        "a": "O‘quvchilar, o‘qituvchilar, maktab administratorlari va platforma super admini uchun. Har bir rol o‘z ish maydoni va ruxsatlariga ega."
+      },
+      {
+        "q": "Qaysi tillar qo‘llab-quvvatlanadi?",
+        "a": "O‘zbek, rus va ingliz tillari. Asosiy til — o‘zbek; tilni navigatsiya panelidan istalgan vaqtda o‘zgartirish mumkin."
+      },
+      {
+        "q": "Mobil ilova bormi?",
+        "a": "Birinchi versiyada native ilova rejalashtirilmagan. Veb-sayt to‘liq moslashuvchan va telefon, planshet hamda kompyuterda ishlashga mo‘ljallangan; ixtiyoriy ravishda bosh ekranga qo‘shish mumkin."
+      },
+      {
+        "q": "Telegram bot qanday ishlaydi?",
+        "a": "Telegram bot veb-sayt bilan bir xil akkaunt va backenddan foydalanadigan hamroh. Akkaunt bog‘lash qisqa muddatli, bir martalik tokenlar orqali amalga oshiriladi. Bot keyingi bosqichda rejalashtirilgan va ushbu ko‘rinishda ishlamaydi."
+      },
+      {
+        "q": "Kurslar haqiqiymi?",
+        "a": "Hozircha yo‘q. Ushbu versiyadagi kurs katalogi dizaynni tekshirish uchun aniq belgilangan demo kontent. Haqiqiy o‘quv dasturlari tasdiqlangan o‘qituvchilar tomonidan e’lon qilinadi."
+      },
+      {
+        "q": "O‘quvchi ma’lumotlari maxfiy mi?",
+        "a": "Arxitektura standart bo‘yicha maxfiylikka asoslanadi: minimal yig‘ish, rolga asoslangan kirish va maktab darajasidagi izolyatsiya. O‘quvchi yozuvlari ommaviy bo‘lishi mo‘ljallanmagan, AI so‘rovlaridan ortiqcha shaxsiy ma’lumot chiqarib tashlanadi."
+      },
+      {
+        "q": "Maktabimiz qo‘shila oladimi?",
+        "a": "Maktablarni ulash maktab moduli yo‘l xaritasining bir qismi. Pilot loyihani muhokama qilish uchun jamoa bilan bog‘lanishingiz mumkin."
+      }
+    ],
+    "contactTitle": "Savolingiz qoldimi?",
+    "contactBody": "Xabar yuboring — imkon qadar aniq javob beramiz.",
+    "contactCta": "Bog‘lanish"
+  },
+  "contact": {
+    "metaTitle": "Bog‘lanish",
+    "metaDescription": "EDUNOVA jamoasi bilan pilot loyihalar, maktablar, hamkorlik yoki mahsulot haqida bog‘laning.",
+    "eyebrow": "Bog‘lanish",
+    "title": "Yaxshiroq ta’limni birga quramiz.",
+    "description": "Pilot loyihani o‘rganayotgan maktab, o‘quv dasturi g‘oyasi bor o‘qituvchi yoki fikr bildirmoqchi bo‘lgan o‘quvchi bo‘lsangiz — eshitishni xohlaymiz.",
+    "emailTitle": "Elektron pochta",
+    "emailBody": "Maktablar, hamkorlik va mahsulot savollari uchun.",
+    "responseNote": "Ikki ish kuni ichida javob berishga harakat qilamiz.",
+    "form": {
+      "title": "Xabar yuborish",
+      "name": "Ism",
+      "email": "Elektron pochta",
+      "subject": "Mavzu",
+      "message": "Xabar",
+      "submit": "Pochta ilovasida ochish",
+      "note": "Bu forma xabarni tayyorlab, pochta ilovangizni ochadi. Ma’lumot serverlarimizda saqlanmaydi.",
+      "success": "Pochta ilovangiz xabar yuborishga tayyor holda ochilishi kerak.",
+      "validation": {
+        "name": "Ismingizni kiriting.",
+        "email": "To‘g‘ri elektron pochta manzilini kiriting.",
+        "subject": "Qisqa mavzu kiriting.",
+        "message": "Kamida 10 ta belgidan iborat xabar yozing."
+      }
+    },
+    "schoolsTitle": "Maktablar uchun",
+    "schoolsBody": "Pilot, sinf sozlamalari, o‘qituvchilarni ulash yoki ma’lumot talablari bo‘yicha gaplashing.",
+    "studentsTitle": "O‘quvchilar uchun",
+    "studentsBody": "Darslar, qulaylik yoki o‘quv tajribasi haqida fikr bildiring."
+  },
+  "legal": {
+    "lastUpdated": "Oxirgi yangilanish: 2026-yil 13-dekabr",
+    "draft": "Bu ishchi loyiha. EDUNOVA haqiqiy o‘quvchi ma’lumotlarini qayta ishlashdan oldin u yuridik maslahatchi tomonidan ko‘rib chiqilishi shart.",
+    "privacy": {
+      "metaTitle": "Maxfiylik siyosati",
+      "metaDescription": "EDUNOVA shaxsiy ma’lumotlarni, jumladan o‘quvchilarga tegishli ma’lumotlarni qanday yig‘ish, ishlatish va himoya qilish niyatida.",
+      "title": "Maxfiylik siyosati",
+      "intro": "EDUNOVA maktablar va o‘quvchilar, jumladan voyaga yetmaganlar uchun mo‘ljallangan. Bu loyiha platforma qurilgan tamoyillarni tushuntiradi. U ko‘rib chiqilgan yuridik siyosat o‘rnini bosmaydi.",
+      "sections": [
+        {
+          "title": "Qanday ma’lumot yig‘amiz",
+          "body": "Faqat funksiyaga kerakli ma’lumotni yig‘ishga intilamiz: akkaunt ma’lumotlari, maktabga a’zolik, sinfga yozilish, o‘quv taraqqiyoti, baholash natijalari va xizmatni ishlatish uchun zarur minimal texnik jurnallar."
+        },
+        {
+          "title": "Ma’lumotdan qanday foydalanamiz",
+          "body": "Ma’lumotlar darslar, baholash, taraqqiyot hisobotlari va qo‘llab-quvvatlash uchun ishlatiladi. Biz shaxsiy ma’lumotlarni sotmaymiz va o‘quvchi yozuvlarini reklama uchun ishlatmaymiz."
+        },
+        {
+          "title": "Bolalar va maktablar",
+          "body": "O‘quvchilar voyaga yetmagan bo‘lsa, maktab mas’ul ta’lim organi sifatida ishlaydi. Kirish rol va maktabga a’zolik bilan cheklanadi, ommaviy jamiyat funksiyalari hech qachon shaxsiy o‘quvchi yozuvlarini oshkor qilmasligi kerak."
+        },
+        {
+          "title": "AI va o‘quvchi ma’lumotlari",
+          "body": "AI so‘rovlari faqat ta’limiy savolga javob berish uchun zarur ma’lumot bilan cheklanadi. Ortiqcha shaxsiy ma’lumot AI provayderlariga yuborilmasligi kerak va provayder kalitlari serverda saqlanadi."
+        },
+        {
+          "title": "Sizning tanlovlaringiz",
+          "body": "Foydalanuvchilar profil ma’lumotlarini ko‘rib chiqish, Telegram bog‘lanishini boshqarish va maktab administratori yoki platforma yordami orqali tuzatish yoki o‘chirishni so‘rash imkoniyatiga ega bo‘ladi."
+        },
+        {
+          "title": "Bog‘lanish",
+          "body": "Maxfiylik savollarini bog‘lanish sahifasida e’lon qilingan manzilga yuborish mumkin. Ishga tushirishdan oldin rasmiy ma’lumotlarni himoya qilish bo‘yicha aloqa qo‘shiladi."
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Foydalanish shartlari",
+      "metaDescription": "EDUNOVA’dan foydalanish, akkauntlar, maqbul foydalanish va ta’limiy kontent bo‘yicha mo‘ljallangan shartlar.",
+      "title": "Foydalanish shartlari",
+      "intro": "Bu loyiha shartlari EDUNOVA’dan qanday foydalanish mo‘ljallanganini tavsiflaydi. Ular mahsulot ko‘rigi uchun taqdim etilgan va ishga tushirishdan oldin ko‘rib chiqilgan shartlar bilan almashtirilishi shart.",
+      "sections": [
+        {
+          "title": "EDUNOVA’dan foydalanish",
+          "body": "EDUNOVA o‘quvchilar, o‘qituvchilar va maktablar uchun ta’limiy vositalar taqdim etadi. Ish maydoniga kirish rol va maktab yoki platforma administratori tomonidan berilgan ruxsatlarga bog‘liq."
+        },
+        {
+          "title": "Akkauntlar",
+          "body": "Hisob ma’lumotlarini xavfsiz saqlash sizning mas’uliyatingizda. Akkauntlar shaxsiy; kirishni ulashish yoki boshqa foydalanuvchi yozuvlariga kirishga urinish taqiqlanadi."
+        },
+        {
+          "title": "Ta’limiy kontent",
+          "body": "Kurslar, testlar va loyihalar o‘rganish uchun mo‘ljallangan. Kontent demo, qoralama yoki e’lon qilingan deb belgilanishi mumkin. Demo kontentni akkreditatsiyalangan o‘quv dasturi sifatida qabul qilish mumkin emas."
+        },
+        {
+          "title": "Maqbul foydalanish",
+          "body": "Tazyiq, o‘zini boshqa shaxs sifatida tanishtirish, ruxsatlarni chetlab o‘tishga urinish, shaxsiy ma’lumotlarni yig‘ish va AI vositalarini suiiste’mol qilish taqiqlanadi. Moderatsiya vositalari jamiyat yo‘l xaritasining bir qismi."
+        },
+        {
+          "title": "Mavjudlik",
+          "body": "Platforma faol rivojlanmoqda. Funksiyalar o‘zgarishi mumkin va rejalashtirilgan imkoniyatlar e’lon qilinib, hujjatlashtirilmaguncha kafolatlanmaydi."
+        },
+        {
+          "title": "Bog‘lanish",
+          "body": "Ushbu shartlar bo‘yicha savollarni bog‘lanish sahifasi orqali yuborish mumkin."
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Bu sahifa xaritadan chiqib ketdi.",
+    "description": "Siz izlayotgan sahifa mavjud emas. Keling, o‘qishga qaytamiz.",
+    "cta": "Bosh sahifaga"
+  }
+}

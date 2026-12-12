@@ -1,0 +1,665 @@
+{
+  "meta": {
+    "title": "EDUNOVA — Learn smarter. Build your future.",
+    "description": "An intelligent education ecosystem that brings AI learning, programming, robotics and smart school management together in one platform."
+  },
+  "common": {
+    "preview": "Interface preview",
+    "demo": "Demo",
+    "demoContent": "Demo content",
+    "close": "Close",
+    "backHome": "Back to home",
+    "learnMore": "Learn more",
+    "skipToContent": "Skip to content",
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "school": "School",
+      "admin": "Super admin"
+    }
+  },
+  "nav": {
+    "features": "Features",
+    "academy": "Academy",
+    "robotics": "Robotics",
+    "about": "About",
+    "faq": "FAQ",
+    "login": "Log in",
+    "getStarted": "Get started",
+    "menu": "Open menu",
+    "close": "Close menu"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "hero": {
+    "badge": "One ecosystem for modern education",
+    "titleLine1": "Learn smarter.",
+    "titleLine2": "Build your future.",
+    "description": "EDUNOVA brings AI learning, programming, robotics and smart school management together in one calm, connected platform.",
+    "primary": "Explore EDUNOVA",
+    "secondary": "Get started",
+    "audienceLabel": "One account for the whole team",
+    "audience": {
+      "students": "Students",
+      "teachers": "Teachers",
+      "schools": "Schools",
+      "admins": "Administrators"
+    },
+    "languages": "Uzbek · Russian · English"
+  },
+  "preview": {
+    "app": "app.edunova.uz",
+    "badge": "Preview",
+    "date": "Monday, 14 Dec",
+    "search": "Search",
+    "aiBadge": "AI",
+    "nav": {
+      "dashboard": "Overview",
+      "ai": "AI tutor",
+      "courses": "Courses",
+      "robotics": "Robotics",
+      "tests": "Tests"
+    },
+    "greeting": "Good morning",
+    "greetingSub": "Here is your learning overview.",
+    "stats": {
+      "courses": "Courses in progress",
+      "nextLesson": "Next lesson",
+      "streak": "Learning streak"
+    },
+    "statsValue": {
+      "courses": "3",
+      "nextLesson": "Today · 16:00",
+      "streak": "5 days"
+    },
+    "coursesTitle": "Continue learning",
+    "courseTitle": "Python fundamentals",
+    "courseMeta": "Module 2 · Lesson 4",
+    "progress": "62% complete",
+    "continue": "Continue",
+    "aiTitle": "AI Study Assistant",
+    "aiQuestion": "Explain loops with a simple example.",
+    "aiAnswer": "A loop repeats a block of code. Start with a for loop that prints numbers from 1 to 3.",
+    "aiPlaceholder": "Ask anything about your lesson…",
+    "activityTitle": "Upcoming",
+    "activityItem": "Practice quiz · Python basics",
+    "activityMeta": "Tomorrow · 10 questions",
+    "badgeLabel": "Illustrative data"
+  },
+  "features": {
+    "eyebrow": "The platform",
+    "title": "One ecosystem. Every layer of learning.",
+    "description": "Four connected modules that cover how modern schools teach, assess and grow.",
+    "items": {
+      "ai": {
+        "title": "AI learning",
+        "description": "A study partner that explains, quizzes and plans — grounded in the lesson a student is actually working on.",
+        "points": [
+          "AI tutor",
+          "Practice quizzes",
+          "Personal study plans"
+        ]
+      },
+      "it": {
+        "title": "IT & programming",
+        "description": "Structured tracks from first Python steps to web development and computer science foundations.",
+        "points": [
+          "Python & JavaScript",
+          "Web foundations",
+          "Computer science"
+        ]
+      },
+      "robotics": {
+        "title": "Robotics lab",
+        "description": "Arduino, electronics and sensors taught through guided experiments and buildable projects.",
+        "points": [
+          "Arduino & sensors",
+          "Guided projects",
+          "Student portfolio"
+        ]
+      },
+      "school": {
+        "title": "Smart school",
+        "description": "Classes, attendance, assignments and reporting in one workspace shared by teachers and administrators.",
+        "points": [
+          "Classes & attendance",
+          "Assignments & grades",
+          "School analytics"
+        ]
+      }
+    },
+    "extrasLabel": "Also included",
+    "modulesBadge": "4 modules · 1 platform",
+    "extras": [
+      "Tests & exams",
+      "Progress tracking",
+      "Community",
+      "Telegram companion"
+    ]
+  },
+  "ai": {
+    "eyebrow": "EDUNOVA AI",
+    "title": "A study partner that teaches, not just answers.",
+    "description": "Ask a question, practise a topic or plan the week ahead. Every AI tool is designed to build understanding — and stays inside the subjects a student is learning.",
+    "badge": "Interface preview",
+    "tabs": {
+      "tutor": {
+        "label": "AI Tutor",
+        "description": "Explains concepts step by step, at the student’s level."
+      },
+      "quiz": {
+        "label": "AI Quiz",
+        "description": "Generates practice questions for any topic and difficulty."
+      },
+      "plan": {
+        "label": "Study plan",
+        "description": "Builds a realistic weekly plan around available time."
+      },
+      "explainer": {
+        "label": "Explainer",
+        "description": "Turns code and formulas into plain language."
+      }
+    },
+    "panel": {
+      "student": "Student",
+      "assistant": "EDUNOVA AI",
+      "tutor": {
+        "question": "Why does my loop stop after three numbers?",
+        "answerTitle": "Your loop is working correctly.",
+        "steps": [
+          "`range(1, 4)` starts at 1 and stops before 4.",
+          "The loop body runs once for each value: 1, 2, 3.",
+          "If you need four numbers, use `range(1, 5)`."
+        ],
+        "note": "Try changing the range and predict the output before you run it."
+      },
+      "quiz": {
+        "title": "Python basics · Practice set",
+        "meta": "10 questions · Medium",
+        "question": "Which data type stores an ordered, changeable collection?",
+        "options": [
+          "Tuple",
+          "List",
+          "String",
+          "Integer"
+        ],
+        "footer": "Answers stay hidden until you submit the practice set."
+      },
+      "plan": {
+        "title": "Your week in Python",
+        "meta": "4 sessions · 45 min each",
+        "items": [
+          {
+            "day": "Mon",
+            "title": "Variables & data types",
+            "meta": "Lesson + 5 practice tasks"
+          },
+          {
+            "day": "Tue",
+            "title": "Conditionals",
+            "meta": "Practice quiz · 10 questions"
+          },
+          {
+            "day": "Thu",
+            "title": "Loops",
+            "meta": "Lesson + mini project"
+          },
+          {
+            "day": "Sat",
+            "title": "Review",
+            "meta": "Mixed practice set"
+          }
+        ],
+        "footer": "Plans adapt as lessons are completed."
+      },
+      "explainer": {
+        "title": "What this function does",
+        "codeTitle": "example.py",
+        "body": "This function returns a greeting. The `name` parameter is expected to be text, and the f-string inserts it into the message.",
+        "points": [
+          "`def` creates the function.",
+          "`return` sends a value back to the caller."
+        ]
+      }
+    },
+    "placeholder": "Ask anything about your lesson…",
+    "disclaimer": "AI responses are educational guidance. Curriculum and source material always take priority."
+  },
+  "academy": {
+    "eyebrow": "EDUNOVA Academy",
+    "title": "A curriculum built for real skills.",
+    "description": "Start with the fundamentals, then move into projects that show what you can build.",
+    "demoNotice": "The courses below are illustrative demo content for this preview build. Full curricula will be published by verified teachers.",
+    "demoBadge": "Demo curriculum",
+    "categories": {
+      "all": "All tracks",
+      "programming": "Programming",
+      "web": "Web",
+      "ai": "Artificial intelligence",
+      "robotics": "Robotics",
+      "languages": "Languages",
+      "math": "Mathematics",
+      "electronics": "Electronics"
+    },
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "lessons": "{count} lessons",
+    "hours": "{hours} hours",
+    "viewCatalog": "Browse the catalog",
+    "courses": {
+      "python-basics": {
+        "title": "Python fundamentals",
+        "summary": "Your first steps in code: variables, logic, loops and small programs."
+      },
+      "web-foundations": {
+        "title": "Web foundations",
+        "summary": "Semantic HTML and modern CSS for clear, responsive interfaces."
+      },
+      "ai-foundations": {
+        "title": "AI foundations",
+        "summary": "How models learn, where they fail, and how to use them responsibly."
+      },
+      "arduino-starter": {
+        "title": "Arduino starter lab",
+        "summary": "Wire your first circuits, read sensors and control real components."
+      },
+      "english-communication": {
+        "title": "English communication",
+        "summary": "Practical speaking and writing for school, study and technology."
+      },
+      "math-logic": {
+        "title": "Mathematics & logic",
+        "summary": "Problem solving, functions and the reasoning behind algorithms."
+      },
+      "javascript-path": {
+        "title": "JavaScript in practice",
+        "summary": "Interactive pages, events and the patterns behind modern apps."
+      },
+      "electronics-lab": {
+        "title": "Electronics lab",
+        "summary": "Voltage, current, components and safe prototyping on a breadboard."
+      }
+    }
+  },
+  "academyPage": {
+    "metaTitle": "Academy catalog",
+    "metaDescription": "Explore the EDUNOVA Academy demo catalog across programming, web, artificial intelligence, robotics and school subjects.",
+    "eyebrow": "Academy",
+    "title": "Explore the learning catalog.",
+    "description": "A sample of the tracks EDUNOVA is designed around. Filter by direction to see where each learning path begins.",
+    "demoNotice": "This is a demo catalog for the current preview build. Course content, lessons and enrolment are not live yet.",
+    "filterLabel": "Filter by track",
+    "resultCount": "{count} courses",
+    "empty": "No courses in this track yet.",
+    "emptyCta": "Show all courses"
+  },
+  "robotics": {
+    "eyebrow": "EDUNOVA Robotics",
+    "title": "Build it. Wire it. Program it.",
+    "description": "Robotics becomes understandable when students can hold the components, follow a clear guide and watch their code move something real.",
+    "pathLabel": "Learning path",
+    "path": [
+      {
+        "title": "Fundamentals",
+        "description": "Electricity, safety and how a robot is put together."
+      },
+      {
+        "title": "Electronics",
+        "description": "Breadboards, resistors, sensors and motors."
+      },
+      {
+        "title": "Arduino",
+        "description": "Reading inputs, writing sketches and controlling outputs."
+      },
+      {
+        "title": "Projects",
+        "description": "Plan, document and present a working build."
+      }
+    ],
+    "projectsLabel": "Demo project library",
+    "demoNotice": "Project guides are sample content for this preview.",
+    "projects": {
+      "line-follower": {
+        "title": "Line-following robot",
+        "description": "Use two IR sensors to keep a small rover on a dark line.",
+        "level": "Intermediate",
+        "steps": "6 guided steps",
+        "components": [
+          "Arduino Uno",
+          "IR sensors",
+          "Motor driver"
+        ]
+      },
+      "rover": {
+        "title": "Obstacle-aware rover",
+        "description": "Add an ultrasonic sensor and decide when to turn, wait or reverse.",
+        "level": "Beginner",
+        "steps": "5 guided steps",
+        "components": [
+          "Ultrasonic sensor",
+          "Servo",
+          "Chassis"
+        ]
+      }
+    },
+    "cta": "Explore robotics courses",
+    "componentsLabel": "Components"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "A clear path from first lesson to real progress.",
+    "description": "EDUNOVA is built in steps so students are never dropped into an empty dashboard.",
+    "steps": [
+      {
+        "title": "Create an account",
+        "description": "Register in a minute and choose the profile that fits you."
+      },
+      {
+        "title": "Choose a direction",
+        "description": "Start with programming, AI, robotics or a school subject."
+      },
+      {
+        "title": "Learn and practise",
+        "description": "Short lessons, applied tasks and an AI assistant when you need one."
+      },
+      {
+        "title": "Track progress",
+        "description": "Results, attendance and next steps in one place."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to learn smarter?",
+    "description": "Join EDUNOVA as a student, teacher or school. Start with one lesson — or bring your whole classroom.",
+    "primary": "Create an account",
+    "secondary": "Talk to the team",
+    "note": "Uzbek, Russian and English. Works on any device."
+  },
+  "footer": {
+    "tagline": "An intelligent education ecosystem for students, teachers and schools.",
+    "platform": "Platform",
+    "company": "Company",
+    "legal": "Legal",
+    "links": {
+      "features": "Features",
+      "ai": "EDUNOVA AI",
+      "academy": "Academy",
+      "robotics": "Robotics lab",
+      "about": "About",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "privacy": "Privacy policy",
+      "terms": "Terms of service"
+    },
+    "languageLabel": "Language",
+    "rights": "© {year} EDUNOVA. All rights reserved.",
+    "builtNote": "Built for modern classrooms."
+  },
+  "auth": {
+    "brand": {
+      "title": "One account for your whole learning journey.",
+      "description": "Courses, tests, robotics projects and your Telegram companion — connected.",
+      "points": [
+        "Student and teacher workspaces",
+        "Uzbek, Russian and English",
+        "Web and Telegram"
+      ]
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to continue learning.",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "noAccount": "New to EDUNOVA?",
+      "createAccount": "Create an account",
+      "show": "Show password",
+      "hide": "Hide password"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Start with a free student or teacher profile.",
+      "name": "Full name",
+      "email": "Email address",
+      "password": "Password",
+      "passwordHint": "At least 8 characters.",
+      "role": "I am joining as",
+      "roleStudent": "Student",
+      "roleTeacher": "Teacher",
+      "terms": "I agree to the privacy policy and terms of service.",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "validation": {
+      "name": "Enter your full name.",
+      "email": "Enter a valid email address.",
+      "password": "Use at least 8 characters.",
+      "terms": "Please accept the terms to continue."
+    },
+    "notConfigured": {
+      "title": "Authentication is not connected yet",
+      "body": "This preview build focuses on the brand, design system and public site. Account creation is enabled in Phase 3 once Supabase credentials are configured. See docs/roadmap.md.",
+      "contact": "Talk to the team instead",
+      "phase": "Requires Supabase configuration"
+    },
+    "demoNote": "Preview build — no account is created yet."
+  },
+  "about": {
+    "metaTitle": "About EDUNOVA",
+    "metaDescription": "Why EDUNOVA exists and how the platform is being built in clear, documented phases.",
+    "eyebrow": "About",
+    "title": "Education should feel connected.",
+    "description": "Most schools juggle separate tools for lessons, tests, attendance and communication. EDUNOVA is a deliberate attempt to make those layers work as one.",
+    "mission": {
+      "title": "Why EDUNOVA exists",
+      "body1": "Students move between a course page, a test platform, a messaging app and a paper register. Teachers repeat the same information in several places. Administrators see reports that never quite match.",
+      "body2": "EDUNOVA is designed around one shared source of truth: the same account, the same class, the same progress — whether a student is on the website or in Telegram."
+    },
+    "values": {
+      "title": "What we optimise for",
+      "items": [
+        {
+          "title": "Clarity over noise",
+          "description": "Every screen has one job. We remove decoration before we add another feature."
+        },
+        {
+          "title": "Practice over theory",
+          "description": "Lessons end in something a student can do, build or explain."
+        },
+        {
+          "title": "Privacy by default",
+          "description": "Students are minors. We collect the minimum and never publish personal records."
+        },
+        {
+          "title": "Local first",
+          "description": "Uzbek, Russian and English are first-class, not an afterthought."
+        }
+      ]
+    },
+    "status": {
+      "eyebrow": "Build status",
+      "title": "An honest view of where we are.",
+      "description": "EDUNOVA is being built in phases. This preview focuses on the foundation; the rest is documented and in progress.",
+      "shippedTitle": "In this build",
+      "liveBadge": "Live",
+      "roadmapBadge": "Roadmap",
+      "contactCta": "Talk to us",
+      "shipped": [
+        "Brand identity and design system",
+        "Multilingual public website",
+        "Light and dark themes",
+        "Responsive layouts and accessible navigation",
+        "Demo academy catalog"
+      ],
+      "nextTitle": "Coming next",
+      "next": [
+        "Accounts, roles and protected dashboards",
+        "Courses, lessons and progress tracking",
+        "Tests, assignments and school management",
+        "AI services with a provider abstraction",
+        "Telegram companion and notifications"
+      ],
+      "note": "Demo course and project content is labelled and must not be presented as a live curriculum."
+    }
+  },
+  "faq": {
+    "metaTitle": "Frequently asked questions",
+    "metaDescription": "Answers about EDUNOVA, languages, devices, the Telegram companion, demo content and privacy.",
+    "eyebrow": "FAQ",
+    "title": "Questions, answered.",
+    "description": "Short answers about what EDUNOVA is today and what is still being built.",
+    "items": [
+      {
+        "q": "What is EDUNOVA?",
+        "a": "EDUNOVA is an education ecosystem that connects AI learning, programming and robotics courses, online assessment and smart school management in one platform."
+      },
+      {
+        "q": "Who is it for?",
+        "a": "Students, teachers, school administrators and a platform super admin. Each role gets its own workspace and permissions."
+      },
+      {
+        "q": "Which languages are supported?",
+        "a": "Uzbek, Russian and English. Uzbek is the default, and the language can be changed at any time from the navigation bar."
+      },
+      {
+        "q": "Is there a mobile app?",
+        "a": "No native app is planned for the first release. The website is fully responsive and designed to be usable on phones, tablets and desktops, with optional add-to-home-screen support."
+      },
+      {
+        "q": "How does the Telegram bot work?",
+        "a": "The Telegram bot is a companion that shares the same account and backend as the website. Account linking uses short-lived, single-use tokens. The bot is planned for a later phase and is not live in this preview."
+      },
+      {
+        "q": "Are the courses real?",
+        "a": "Not yet. The course catalog in this build is clearly labelled demo content used to validate the design. Real curricula will be published by verified teachers."
+      },
+      {
+        "q": "Is student data private?",
+        "a": "The architecture assumes private by default: minimal collection, role-based access and school-level isolation. Student records are never intended to be public, and AI prompts will exclude unnecessary personal data."
+      },
+      {
+        "q": "Can our school join?",
+        "a": "School onboarding is part of the school module roadmap. You can contact the team to discuss a pilot."
+      }
+    ],
+    "contactTitle": "Still have a question?",
+    "contactBody": "Send a note and we will answer as clearly as we can.",
+    "contactCta": "Contact us"
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Contact the EDUNOVA team about pilots, schools, partnerships or the product.",
+    "eyebrow": "Contact",
+    "title": "Let’s build better learning together.",
+    "description": "Whether you are a school exploring a pilot, a teacher with a curriculum idea or a student with feedback, we would like to hear it.",
+    "emailTitle": "Email",
+    "emailBody": "For schools, partnerships and product questions.",
+    "responseNote": "We aim to reply within two working days.",
+    "form": {
+      "title": "Send a message",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Open in email app",
+      "note": "This form opens your email app with the message prepared. Nothing is stored on our servers.",
+      "success": "Your email app should now be open with the message ready to send.",
+      "validation": {
+        "name": "Enter your name.",
+        "email": "Enter a valid email address.",
+        "subject": "Add a short subject.",
+        "message": "Write a message with at least 10 characters."
+      }
+    },
+    "schoolsTitle": "For schools",
+    "schoolsBody": "Discuss a pilot, class setup, teacher onboarding or data requirements.",
+    "studentsTitle": "For learners",
+    "studentsBody": "Share feedback on lessons, accessibility or the learning experience."
+  },
+  "legal": {
+    "lastUpdated": "Last updated: 13 December 2026",
+    "draft": "This is a working draft. It must be reviewed by legal counsel before EDUNOVA processes real student data.",
+    "privacy": {
+      "metaTitle": "Privacy policy",
+      "metaDescription": "How EDUNOVA intends to collect, use and protect personal data, including data belonging to students.",
+      "title": "Privacy policy",
+      "intro": "EDUNOVA is designed for schools and students, including minors. This draft explains the principles the platform is built around. It is not a substitute for a reviewed legal policy.",
+      "sections": [
+        {
+          "title": "What we collect",
+          "body": "We aim to collect only what a feature needs: account details, school membership, class enrolment, learning progress, assessment results and the minimum technical logs required to operate the service."
+        },
+        {
+          "title": "How we use data",
+          "body": "Data is used to deliver lessons, assessments, progress reporting and support. We do not sell personal data, and we do not use student records for advertising."
+        },
+        {
+          "title": "Children and schools",
+          "body": "Where students are minors, schools act as the responsible education body. Access is limited by role and school membership, and public community features must never expose private student records."
+        },
+        {
+          "title": "AI and student data",
+          "body": "AI prompts are limited to the information needed to answer an educational question. Unnecessary personal information must not be sent to AI providers, and provider keys stay on the server."
+        },
+        {
+          "title": "Your choices",
+          "body": "Users will be able to review profile information, manage their Telegram link, and request correction or deletion through their school administrator or platform support."
+        },
+        {
+          "title": "Contact",
+          "body": "Privacy questions can be sent to the contact address published on the contact page. A formal data protection contact will be added before launch."
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Terms of service",
+      "metaDescription": "The intended terms for using EDUNOVA, including accounts, acceptable use and educational content.",
+      "title": "Terms of service",
+      "intro": "These draft terms describe how EDUNOVA is intended to be used. They are provided for product review and must be replaced with reviewed terms before launch.",
+      "sections": [
+        {
+          "title": "Using EDUNOVA",
+          "body": "EDUNOVA provides educational tools for students, teachers and schools. Access to a workspace depends on the role and permissions assigned by a school or platform administrator."
+        },
+        {
+          "title": "Accounts",
+          "body": "You are responsible for keeping your credentials secure. Accounts are personal, and sharing access or attempting to access another user’s records is not permitted."
+        },
+        {
+          "title": "Educational content",
+          "body": "Courses, tests and projects are intended for learning. Content may be marked as demo, draft or published. Demo content must not be treated as an accredited curriculum."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Harassment, impersonation, attempts to bypass permissions, scraping private data and misuse of AI tools are prohibited. Moderation tools are part of the community roadmap."
+        },
+        {
+          "title": "Availability",
+          "body": "The platform is under active development. Features may change, and planned capabilities are not guaranteed until they are released and documented."
+        },
+        {
+          "title": "Contact",
+          "body": "Questions about these terms can be sent through the contact page."
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "This page has moved off the map.",
+    "description": "The page you are looking for does not exist. Let’s get you back to learning.",
+    "cta": "Back to home"
+  }
+}
