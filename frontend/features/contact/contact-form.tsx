@@ -51,7 +51,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-xl border border-border/80 bg-card p-5 shadow-card sm:p-7"
+      className="min-w-0 rounded-xl border border-border/80 bg-card p-5 shadow-card sm:p-7"
     >
       <h2 className="text-lg font-semibold">{t("title")}</h2>
 

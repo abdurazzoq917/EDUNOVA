@@ -34,7 +34,7 @@ export default async function ContactPage({ params }: Props) {
 
       <Container className="py-12 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-          <div>
+          <div className="min-w-0">
             <div className="rounded-xl border border-border/80 bg-card p-6 shadow-card">
               <div className="flex size-10 items-center justify-center rounded-lg bg-primary/[0.08] text-primary">
                 <Mail className="size-4.5" />
