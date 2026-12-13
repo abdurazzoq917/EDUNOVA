@@ -16,7 +16,7 @@ export function RoboticsLab() {
   return (
     <section
       id="robotics"
-      className="relative scroll-mt-24 overflow-hidden bg-navy-deep py-20 text-white sm:py-28"
+      className="section-viewport relative overflow-hidden bg-navy-deep py-20 text-white sm:py-28"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-grid-dark opacity-70" />

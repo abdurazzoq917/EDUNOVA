@@ -16,7 +16,7 @@ export function Hero() {
   ] as const;
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="section-viewport relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-grid mask-radial-fade opacity-60" />
         <div className="absolute -top-32 left-1/2 h-[540px] w-[min(900px,100vw)] -translate-x-1/2 rounded-full bg-primary/[0.08] blur-3xl" />

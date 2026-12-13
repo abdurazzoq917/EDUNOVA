@@ -19,7 +19,10 @@ export function Features() {
   const extras = t.raw("extras") as string[];
 
   return (
-    <section id="features" className="scroll-mt-24 border-t border-border/60 bg-muted/20 py-20 sm:py-28">
+    <section
+      id="features"
+      className="section-viewport border-t border-border/60 bg-muted/20 py-20 sm:py-28"
+    >
       <Container>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

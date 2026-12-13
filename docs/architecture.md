@@ -187,3 +187,4 @@ and translations; `features/` owns form state and validation.
 | `mailto:` contact | Zero infrastructure, no silent data collection, no fake form endpoint |
 | Catch-all 404 inside the locale segment | Keeps 404 branded and translated; the built-in page has no locale context |
 | No explicit `robots` in the root metadata | Lets Next.js inject `noindex` on 404 responses automatically |
+| Full-viewport landing sections, no CSS scroll-snap | Each section is its own screen (`min-height: 100svh`, content centred), but native snapping traps the mouse wheel whenever a section is taller than the viewport — measured at 390px and 1280px, where wheel steps stopped at the section start. Anchor navigation (`scroll-padding-top: 6rem`) and `scroll-behavior: smooth` give the section-to-section jumps without taking scrolling away from the user |

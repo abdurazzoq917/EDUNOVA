@@ -12,7 +12,10 @@ export function AcademyPreview() {
   const courses = academyCourses.slice(0, 6);
 
   return (
-    <section id="academy" className="scroll-mt-24 border-t border-border/60 bg-muted/20 py-20 sm:py-28">
+    <section
+      id="academy"
+      className="section-viewport border-t border-border/60 bg-muted/20 py-20 sm:py-28"
+    >
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />

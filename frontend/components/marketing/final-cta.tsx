@@ -9,7 +9,7 @@ export function FinalCta() {
   const t = useTranslations("cta");
 
   return (
-    <section className="relative pb-20 pt-4 sm:pb-28">
+    <section className="section-viewport relative pb-20 pt-4 sm:pb-28">
       <Container>
         <div className="relative overflow-hidden rounded-[1.75rem] bg-navy-deep px-6 py-12 text-center shadow-elevated sm:px-12 sm:py-16 lg:py-20">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">

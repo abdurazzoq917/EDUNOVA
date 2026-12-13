@@ -202,6 +202,17 @@ Rules:
 - Long translated strings are the main risk: Russian labels are the longest, so
   buttons and nav items use `whitespace-nowrap` only where space is guaranteed, and
   grids reflow instead of truncating prose.
+- Landing sections use the `section-viewport` utility (`min-height: 100svh`,
+  flex column, vertically centred) so every block reads as its own screen with
+  its own background/border. Section ids stay on the `<section>` element, so
+  nav links (`/#features`, `/#ai`, `/#academy`, `/#robotics`) land flush under the
+  sticky header via `scroll-padding-top: 6rem`.
+- No CSS scroll-snap on the landing page. Proximity snapping was implemented and
+  measured: on any section taller than the viewport (all of them below 1024px,
+  three of seven at 1280×900) the browser pulled every small wheel step back to
+  the section start, which makes the page unscrollable with a mouse. The
+  full-height panels give the "one section per screen" rhythm without hijacking
+  the wheel.
 
 ---
 

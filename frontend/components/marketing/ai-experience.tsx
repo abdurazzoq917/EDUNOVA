@@ -68,7 +68,7 @@ export function AiExperience() {
   };
 
   return (
-    <section id="ai" className="scroll-mt-24 overflow-hidden py-20 sm:py-28">
+    <section id="ai" className="section-viewport overflow-hidden py-20 sm:py-28">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-16">
           <div>

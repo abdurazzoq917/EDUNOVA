@@ -10,7 +10,7 @@ export function HowItWorks() {
   const steps = t.raw("steps") as { title: string; description: string }[];
 
   return (
-    <section className="border-t border-border/60 py-20 sm:py-28">
+    <section className="section-viewport border-t border-border/60 py-20 sm:py-28">
       <Container>
         <SectionHeading
           align="center"

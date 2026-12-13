@@ -169,4 +169,21 @@
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
+
+  /*
+   * Landing sections behave as separate full-viewport panels.
+   *
+   * Deliberately *no* CSS scroll-snap here: Chromium's proximity snapping
+   * re-snaps small wheel steps back to the section start, which makes a page
+   * with sections taller than the viewport impossible to scroll with a normal
+   * mouse wheel (verified). Section-to-section movement comes from the anchor
+   * navigation (`scroll-padding-top`) instead.
+   */
+  .section-viewport {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+  }
 }
