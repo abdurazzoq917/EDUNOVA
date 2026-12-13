@@ -236,7 +236,7 @@
     "eyebrow": "EDUNOVA Academy",
     "title": "A curriculum built for real skills.",
     "description": "Start with the fundamentals, then move into projects that show what you can build.",
-    "demoNotice": "The courses below are illustrative demo content for this preview build. Full curricula will be published by verified teachers.",
+    "demoNotice": "The demo courses come from the starter catalog. An administrator can add and publish new courses; the Demo label stays.",
     "demoBadge": "Demo curriculum",
     "categories": {
       "all": "All tracks",
@@ -297,7 +297,7 @@
     "eyebrow": "Academy",
     "title": "Explore the learning catalog.",
     "description": "A sample of the tracks EDUNOVA is designed around. Filter by direction to see where each learning path begins.",
-    "demoNotice": "This is a demo catalog for the current preview build. Course content, lessons and enrolment are not live yet.",
+    "demoNotice": "The catalog is read from the database. Demo courses are labelled; real courses published by an administrator appear here too.",
     "filterLabel": "Filter by track",
     "resultCount": "{count} courses",
     "empty": "No courses in this track yet.",
@@ -426,7 +426,8 @@
       "noAccount": "New to EDUNOVA?",
       "createAccount": "Create an account",
       "show": "Show password",
-      "hide": "Hide password"
+      "hide": "Hide password",
+      "submitting": "Signing in…"
     },
     "register": {
       "title": "Create your account",
@@ -438,24 +439,40 @@
       "role": "I am joining as",
       "roleStudent": "Student",
       "roleTeacher": "Teacher",
-      "terms": "I agree to the privacy policy and terms of service.",
+      "terms": "I agree to the",
       "submit": "Create account",
       "hasAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "confirm": "Confirm password",
+      "confirmHint": "Repeat your password.",
+      "show": "Show password",
+      "hide": "Hide password",
+      "strengthLabel": "Password strength",
+      "strength": {
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      },
+      "privacy": "Privacy Policy",
+      "and": "and",
+      "termsLink": "Terms of Service",
+      "submitting": "Creating…"
     },
     "validation": {
       "name": "Enter your full name.",
       "email": "Enter a valid email address.",
       "password": "Use at least 8 characters.",
-      "terms": "Please accept the terms to continue."
+      "terms": "Please accept the terms to continue.",
+      "passwordTooLong": "Password is too long.",
+      "confirm": "Passwords do not match.",
+      "role": "Choose the student or teacher role."
     },
-    "notConfigured": {
-      "title": "Authentication is not connected yet",
-      "body": "This preview build focuses on the brand, design system and public site. Account creation is enabled in Phase 3 once Supabase credentials are configured. See docs/roadmap.md.",
-      "contact": "Talk to the team instead",
-      "phase": "Requires Supabase configuration"
-    },
-    "demoNote": "Preview build — no account is created yet."
+    "errors": {
+      "invalidCredentials": "Incorrect email or password.",
+      "emailTaken": "This email is already registered.",
+      "rateLimited": "Too many attempts. Please try again later."
+    }
   },
   "about": {
     "metaTitle": "About EDUNOVA",
@@ -501,15 +518,15 @@
         "Brand identity and design system",
         "Multilingual public website",
         "Light and dark themes",
-        "Responsive layouts and accessible navigation",
-        "Demo academy catalog"
+        "Responsive pages and accessible navigation",
+        "Accounts, roles and protected dashboards",
+        "Courses, lessons and progress tracking"
       ],
       "nextTitle": "Coming next",
       "next": [
-        "Accounts, roles and protected dashboards",
-        "Courses, lessons and progress tracking",
         "Tests, assignments and school management",
-        "AI services with a provider abstraction",
+        "Email verification and password reset",
+        "Provider-independent AI services",
         "Telegram companion and notifications"
       ],
       "note": "Demo course and project content is labelled and must not be presented as a live curriculum."
@@ -661,5 +678,211 @@
     "title": "This page has moved off the map.",
     "description": "The page you are looking for does not exist. Let’s get you back to learning.",
     "cta": "Back to home"
+  },
+  "dashboard": {
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Administrator"
+    },
+    "nav": {
+      "dashboard": "Overview",
+      "catalog": "Catalog",
+      "admin": "Admin panel",
+      "label": "Main navigation",
+      "signOut": "Sign out"
+    },
+    "footer": {
+      "privacy": "Privacy",
+      "terms": "Terms"
+    },
+    "subtitle": {
+      "student": "Student workspace",
+      "teacher": "Teacher workspace",
+      "admin": "Admin workspace"
+    },
+    "welcome": "Welcome back, {name}",
+    "unverified": {
+      "title": "Email not verified",
+      "body": "Your account was created, but this build cannot send a verification email (no SMTP configured). Core features work; verification lands in a later phase."
+    },
+    "stats": {
+      "enrolled": "Enrolled courses",
+      "completedLessons": "Lessons completed",
+      "avgProgress": "Average progress",
+      "students": "Students",
+      "lessons": "Lessons",
+      "users": "Users",
+      "courses": "Courses",
+      "enrollments": "Enrollments"
+    },
+    "student": {
+      "coursesTitle": "My courses",
+      "browse": "Browse catalog",
+      "continue": "Continue",
+      "lessons": "{done}/{total} lessons",
+      "progressLabel": "Course progress",
+      "empty": {
+        "title": "You are not enrolled yet",
+        "body": "Pick a course from the catalog and start learning today.",
+        "cta": "Explore courses"
+      }
+    },
+    "teacher": {
+      "noteTitle": "Course creation is admin-only",
+      "noteBody": "In this build only a platform admin can add courses and lessons. You see student and lesson statistics for every published course.",
+      "coursesTitle": "Courses on the platform",
+      "empty": {
+        "title": "No courses assigned yet",
+        "body": "An administrator can create a course and assign it to you.",
+        "cta": "Browse catalog"
+      },
+      "rowMeta": "{lessons} lessons · {students} students",
+      "open": "Open"
+    },
+    "admin": {
+      "quickTitle": "Quick links",
+      "coursesLink": "Manage courses",
+      "coursesHint": "Add, edit and publish courses",
+      "usersLink": "Users",
+      "usersHint": "View registered accounts",
+      "note": "Only administrators create courses. Teacher profiles can view courses but cannot edit them."
+    }
+  },
+  "course": {
+    "backToCatalog": "Back to catalog",
+    "draft": "Draft",
+    "draftNote": "This course is not published yet. Only an administrator can see it.",
+    "lessonsTitle": "Lessons",
+    "lessonsHint": "After enrolling, mark lessons as completed.",
+    "lessonsEmpty": "This course has no lessons yet.",
+    "minutes": "{minutes} min",
+    "markComplete": "Mark “{title}” as complete",
+    "markIncomplete": "Mark “{title}” as incomplete",
+    "adminTitle": "Admin view",
+    "adminBody": "Open the admin panel to edit this course, add lessons or publish it.",
+    "adminCta": "Edit course",
+    "teacherTitle": "Teacher view",
+    "teacherBody": "Creating and editing courses is admin-only. You can follow course progress.",
+    "backToDashboard": "Back to dashboard",
+    "loginTitle": "Sign in to start learning",
+    "loginBody": "Sign in to enroll and save your lesson progress.",
+    "loginCta": "Sign in",
+    "registerCta": "Create account",
+    "enrolledTitle": "You are enrolled",
+    "progressLabel": "Course progress",
+    "completedCount": "{completed}/{total} lessons completed",
+    "enrolledHint": "Tap a lesson in the list to mark it complete.",
+    "enrollTitle": "Enroll in this course",
+    "enrollBody": "Start the course for free and track your progress.",
+    "enrollCta": "Enroll"
+  },
+  "admin": {
+    "eyebrow": "Admin panel",
+    "title": "Platform administration",
+    "subtitle": "Manage courses, lessons and users from one place.",
+    "stats": {
+      "coursesHint": "Published / total",
+      "users": "Users",
+      "courses": "Courses",
+      "enrollments": "Enrollments",
+      "lessons": "Lessons"
+    },
+    "courses": {
+      "title": "Courses",
+      "subtitle": "Add, edit, publish or delete courses.",
+      "new": "New course",
+      "empty": "No courses yet. Add the first one.",
+      "columns": {
+        "course": "Course",
+        "category": "Category",
+        "lessons": "Lessons",
+        "students": "Students",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "published": "Published",
+      "draft": "Draft",
+      "demo": "Demo",
+      "edit": "Edit",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "delete": "Delete",
+      "confirmDelete": "Confirm delete",
+      "cancel": "Cancel",
+      "footnote": "Demo courses come from the starter catalog. Deleted courses cannot be restored.",
+      "backToList": "Back to course list",
+      "viewPublic": "Public page"
+    },
+    "users": {
+      "title": "Users",
+      "subtitle": "All registered accounts.",
+      "columns": {
+        "user": "User",
+        "role": "Role",
+        "locale": "Language",
+        "verified": "Verified",
+        "joined": "Joined"
+      },
+      "verifiedYes": "Yes",
+      "verifiedNo": "No",
+      "note": "This build does not send verification emails; new accounts appear unverified."
+    },
+    "form": {
+      "createTitle": "Add a new course",
+      "createSubtitle": "Course content is entered in three languages. Uzbek title and summary are required.",
+      "contentTitle": "Course content",
+      "contentHint": "Russian and English are optional; Uzbek text is used as fallback.",
+      "titleUz": "Title (Uzbek)",
+      "titleRu": "Title (Russian)",
+      "titleEn": "Title (English)",
+      "summaryUz": "Summary (Uzbek)",
+      "summaryRu": "Summary (Russian)",
+      "summaryEn": "Summary (English)",
+      "descriptionUz": "Description (Uzbek)",
+      "descriptionRu": "Description (Russian)",
+      "descriptionEn": "Description (English)",
+      "settingsTitle": "Settings",
+      "category": "Category",
+      "level": "Level",
+      "hours": "Hours",
+      "published": "Status",
+      "publishedHint": "Publish immediately",
+      "saving": "Saving…",
+      "submitCreate": "Create course",
+      "submitSave": "Save changes",
+      "cancel": "Cancel",
+      "errors": {
+        "title": "Title must be 3–120 characters.",
+        "summary": "Summary must be 5–400 characters.",
+        "category": "Choose a valid category.",
+        "level": "Choose a valid level.",
+        "hours": "Hours must be 0–1000.",
+        "description": "Description must be at most 4000 characters."
+      }
+    },
+    "lessons": {
+      "title": "Lessons",
+      "subtitle": "{count} lessons in total.",
+      "empty": "No lessons added yet.",
+      "minutes": "{minutes} min",
+      "delete": "Delete lesson",
+      "addTitle": "Add a lesson",
+      "titleUz": "Title (Uzbek)",
+      "titleRu": "Title (Russian)",
+      "titleEn": "Title (English)",
+      "duration": "Duration (min)",
+      "add": "Add lesson"
+    },
+    "errors": {
+      "forbidden": "This action is available to administrators only.",
+      "notFound": "Course not found."
+    },
+    "accessDenied": {
+      "title": "Access denied",
+      "body": "This section is for the platform administrator only.",
+      "back": "Back to dashboard"
+    },
+    "scopeNote": "In this build courses, lessons and users are stored in SQLite. Email verification, password reset, the school module and AI are not connected yet — they are on the roadmap."
   }
 }

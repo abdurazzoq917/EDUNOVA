@@ -5,22 +5,23 @@ import { Info, SearchX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CourseCard } from "@/components/academy/course-card";
 import { Button } from "@/components/ui/button";
-import { academyCourses, courseCategories, type CourseCategory } from "@/lib/academy";
+import { courseCategories, type CourseCategory, type CourseView } from "@/lib/academy";
 import { cn } from "@/lib/utils";
 
 type Filter = CourseCategory | "all";
 
 interface AcademyExplorerProps {
+  courses: CourseView[];
   initialCategory?: Filter;
 }
 
-export function AcademyExplorer({ initialCategory = "all" }: AcademyExplorerProps) {
+export function AcademyExplorer({ courses, initialCategory = "all" }: AcademyExplorerProps) {
   const t = useTranslations("academyPage");
   const tAcademy = useTranslations("academy");
   const [active, setActive] = React.useState<Filter>(initialCategory);
 
   const filtered =
-    active === "all" ? academyCourses : academyCourses.filter((course) => course.category === active);
+    active === "all" ? courses : courses.filter((course) => course.category === active);
 
   const filters: Filter[] = ["all", ...courseCategories];
 
@@ -28,11 +29,7 @@ export function AcademyExplorer({ initialCategory = "all" }: AcademyExplorerProp
     <section className="py-12 sm:py-16">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            aria-label={t("filterLabel")}
-          >
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("filterLabel")}>
             {filters.map((filter) => {
               const isActive = filter === active;
               return (

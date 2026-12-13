@@ -1,125 +1,139 @@
 "use client";
 
 import * as React from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, User } from "lucide-react";
+import { Mail, User } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { AuthNotConfigured } from "@/components/auth/auth-not-configured";
+import { registerAction } from "@/actions/auth";
+import { FormError } from "@/components/auth/form-error";
+import { PasswordField } from "@/components/auth/password-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Link } from "@/i18n/navigation";
+import { initialFormState } from "@/lib/form";
+import { scorePassword } from "@/lib/password-strength";
 import { cn } from "@/lib/utils";
 
 const roles = ["student", "teacher"] as const;
 type Role = (typeof roles)[number];
 
+const strengthColors = [
+  "bg-muted",
+  "bg-destructive",
+  "bg-amber-500",
+  "bg-primary",
+  "bg-emerald-500",
+] as const;
+
 export function RegisterForm() {
   const t = useTranslations("auth.register");
-  const tValidation = useTranslations("auth.validation");
-  const tAuth = useTranslations("auth");
-  const [showPassword, setShowPassword] = React.useState(false);
-  const [role, setRole] = React.useState<Role>("student");
-  const [notice, setNotice] = React.useState(false);
-
-  const schema = React.useMemo(
-    () =>
-      z.object({
-        name: z.string().trim().min(2, tValidation("name")),
-        email: z.string().trim().email(tValidation("email")),
-        password: z.string().min(8, tValidation("password")),
-        terms: z.boolean().refine((value) => value, tValidation("terms")),
-      }),
-    [tValidation],
+  const [state, formAction, pending] = React.useActionState(registerAction, initialFormState);
+  const [password, setPassword] = React.useState("");
+  const [confirm, setConfirm] = React.useState("");
+  const [role, setRole] = React.useState<Role>(
+    state.values?.role === "teacher" ? "teacher" : "student",
   );
 
-  type FormValues = z.infer<typeof schema>;
+  const score = scorePassword(password);
+  const strengthLabels = [
+    "",
+    t("strength.weak"),
+    t("strength.fair"),
+    t("strength.good"),
+    t("strength.strong"),
+  ] as const;
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", password: "", terms: false },
-  });
-
-  const onSubmit = async () => {
-    // Accounts are not created in this phase; the UI says so instead of faking success.
-    await new Promise((resolve) => setTimeout(resolve, 250));
-    setNotice(true);
-  };
+  const errors = state.fieldErrors ?? {};
 
   return (
     <div className="space-y-5">
-      {notice ? <AuthNotConfigured /> : null}
+      {state.status === "error" && state.message ? <FormError message={state.message} /> : null}
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+      <form action={formAction} noValidate className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="register-name">{t("name")}</Label>
           <div className="relative">
             <User className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/70" />
             <Input
               id="register-name"
+              name="name"
               autoComplete="name"
               placeholder="Aziza Karimova"
               className="pl-9"
+              defaultValue={state.values?.name ?? ""}
               aria-invalid={Boolean(errors.name)}
-              {...register("name")}
             />
           </div>
-          {errors.name ? <p className="text-xs text-destructive">{errors.name.message}</p> : null}
+          {errors.name ? <p className="text-xs text-destructive">{errors.name}</p> : null}
         </div>
 
         <div className="space-y-1.5">
           <Label htmlFor="register-email">{t("email")}</Label>
-          <Input
-            id="register-email"
-            type="email"
-            autoComplete="email"
-            placeholder="name@example.com"
-            aria-invalid={Boolean(errors.email)}
-            {...register("email")}
-          />
-          {errors.email ? <p className="text-xs text-destructive">{errors.email.message}</p> : null}
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/70" />
+            <Input
+              id="register-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="name@example.com"
+              className="pl-9"
+              defaultValue={state.values?.email ?? ""}
+              aria-invalid={Boolean(errors.email)}
+            />
+          </div>
+          {errors.email ? <p className="text-xs text-destructive">{errors.email}</p> : null}
         </div>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="register-password">{t("password")}</Label>
-          <div className="relative">
-            <Input
-              id="register-password"
-              type={showPassword ? "text" : "password"}
-              autoComplete="new-password"
-              placeholder="••••••••"
-              className="pr-10"
-              aria-invalid={Boolean(errors.password)}
-              aria-describedby="register-password-hint"
-              {...register("password")}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((value) => !value)}
-              aria-label={showPassword ? tAuth("login.hide") : tAuth("login.show")}
-              aria-pressed={showPassword}
-              className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-            </button>
-          </div>
-          {errors.password ? (
-            <p className="text-xs text-destructive">{errors.password.message}</p>
-          ) : (
-            <p id="register-password-hint" className="text-[11px] text-muted-foreground">
-              {t("passwordHint")}
-            </p>
-          )}
+        <div>
+          <PasswordField
+            id="register-password"
+            name="password"
+            label={t("password")}
+            autoComplete="new-password"
+            value={password}
+            onChange={setPassword}
+            showLabel={t("show")}
+            hideLabel={t("hide")}
+            error={errors.password}
+            hint={t("passwordHint")}
+          />
+          {password.length > 0 ? (
+            <div className="mt-2 space-y-1">
+              <div className="flex gap-1" aria-hidden="true">
+                {[1, 2, 3, 4].map((step) => (
+                  <span
+                    key={step}
+                    className={cn(
+                      "h-1 flex-1 rounded-full transition-colors",
+                      score >= step ? strengthColors[score] : "bg-muted",
+                    )}
+                  />
+                ))}
+              </div>
+              <p aria-live="polite" className="text-[11px] text-muted-foreground">
+                {t("strengthLabel")}: {strengthLabels[score]}
+              </p>
+            </div>
+          ) : null}
         </div>
+
+        <PasswordField
+          id="register-confirm"
+          name="confirm"
+          label={t("confirm")}
+          autoComplete="new-password"
+          value={confirm}
+          onChange={setConfirm}
+          showLabel={t("show")}
+          hideLabel={t("hide")}
+          error={errors.confirm}
+          hint={t("confirmHint")}
+        />
 
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium leading-none">{t("role")}</legend>
+          <input type="hidden" name="role" value={role} />
           <div className="grid grid-cols-2 gap-2">
             {roles.map((value) => (
               <button
@@ -138,32 +152,33 @@ export function RegisterForm() {
               </button>
             ))}
           </div>
+          {errors.role ? <p className="text-xs text-destructive">{errors.role}</p> : null}
         </fieldset>
 
         <div className="space-y-1.5">
           <label className="flex cursor-pointer items-start gap-2.5 text-[12px] leading-relaxed text-muted-foreground">
             <input
               type="checkbox"
+              name="terms"
               className="mt-0.5 size-4 shrink-0 rounded border-input accent-primary"
               aria-invalid={Boolean(errors.terms)}
-              {...register("terms")}
             />
             <span>
               {t("terms")}{" "}
               <Link href="/privacy" className="text-primary hover:underline">
-                Privacy
+                {t("privacy")}
               </Link>{" "}
-              ·{" "}
+              {t("and")}{" "}
               <Link href="/terms" className="text-primary hover:underline">
-                Terms
+                {t("termsLink")}
               </Link>
             </span>
           </label>
-          {errors.terms ? <p className="text-xs text-destructive">{errors.terms.message}</p> : null}
+          {errors.terms ? <p className="text-xs text-destructive">{errors.terms}</p> : null}
         </div>
 
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
-          {t("submit")}
+        <Button type="submit" className="w-full" disabled={pending}>
+          {pending ? t("submitting") : t("submit")}
         </Button>
       </form>
 
@@ -172,10 +187,6 @@ export function RegisterForm() {
         <Link href="/login" className="font-medium text-primary hover:underline">
           {t("signIn")}
         </Link>
-      </p>
-
-      <p className="rounded-lg border border-border/70 bg-muted/40 px-3 py-2.5 text-center text-[11px] leading-relaxed text-muted-foreground">
-        {tAuth("demoNote")}
       </p>
     </div>
   );

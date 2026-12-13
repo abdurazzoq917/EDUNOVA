@@ -10,32 +10,35 @@ export const courseCategories = [
 
 export type CourseCategory = (typeof courseCategories)[number];
 export type CourseLevel = "beginner" | "intermediate" | "advanced";
-export type CourseIcon = "code" | "layout" | "brain" | "cpu" | "languages" | "sigma" | "braces" | "circuit";
 
-export interface AcademyCourse {
-  id: string;
-  category: CourseCategory;
-  level: CourseLevel;
-  lessons: number;
-  hours: number;
-  icon: CourseIcon;
-}
+export const courseLevels: readonly CourseLevel[] = ["beginner", "intermediate", "advanced"];
+
+export type CourseIcon = "code" | "layout" | "brain" | "cpu" | "languages" | "sigma" | "circuit";
 
 /**
- * Demo curriculum metadata only. Titles and summaries live in the locale files
- * so every course is translated. This content is illustrative and must stay
- * clearly labelled until verified curricula are published.
+ * Localized, presentation-ready course shape. Produced by `lib/courses.ts`
+ * from the database so components never know which language columns exist.
  */
-export const academyCourses: AcademyCourse[] = [
-  { id: "python-basics", category: "programming", level: "beginner", lessons: 24, hours: 12, icon: "code" },
-  { id: "web-foundations", category: "web", level: "beginner", lessons: 18, hours: 9, icon: "layout" },
-  { id: "ai-foundations", category: "ai", level: "intermediate", lessons: 16, hours: 10, icon: "brain" },
-  { id: "arduino-starter", category: "robotics", level: "beginner", lessons: 14, hours: 8, icon: "cpu" },
-  { id: "english-communication", category: "languages", level: "intermediate", lessons: 20, hours: 10, icon: "languages" },
-  { id: "math-logic", category: "math", level: "intermediate", lessons: 22, hours: 11, icon: "sigma" },
-  { id: "javascript-path", category: "programming", level: "intermediate", lessons: 20, hours: 12, icon: "braces" },
-  { id: "electronics-lab", category: "electronics", level: "beginner", lessons: 12, hours: 7, icon: "circuit" },
-];
+export interface CourseView {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  category: CourseCategory;
+  level: CourseLevel;
+  hours: number;
+  lessonCount: number;
+  isDemo: boolean;
+  isPublished: boolean;
+}
+
+export interface LessonView {
+  id: string;
+  position: number;
+  title: string;
+  durationMin: number;
+  completed: boolean;
+}
 
 export const courseCategoryStyle: Record<
   CourseCategory,
@@ -76,4 +79,14 @@ export const courseCategoryStyle: Record<
     tile: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
     text: "text-rose-600 dark:text-rose-400",
   },
+};
+
+export const courseCategoryIcon: Record<CourseCategory, CourseIcon> = {
+  programming: "code",
+  web: "layout",
+  ai: "brain",
+  robotics: "cpu",
+  languages: "languages",
+  math: "sigma",
+  electronics: "circuit",
 };

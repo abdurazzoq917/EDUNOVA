@@ -19,15 +19,21 @@
                         └────────────────┘ └──────────────────┘
 ```
 
-**Current state (Phase 1–2):** only the frontend is present, and it is a fully
-static marketing site. No network calls are made at runtime, no cookies other than
-theme/locale preferences are written, and no secrets are required.
+**Current state (Phase 1–3):** the Next.js app is the whole product. Public pages
+are statically rendered at build time; academy, dashboard and admin read from a
+local SQLite database through server components and server actions. Authentication
+is self-hosted (scrypt + database-backed sessions), and course/lesson management is
+admin-only. The target diagram above shows how the remaining phases attach without
+changing the URL structure.
 
 ## 2. Frontend rendering model
 
-- **Static by default.** Every route is pre-rendered at build time via
-  `generateStaticParams()` for `uz`, `ru`, `en`. `next build` output shows `● (SSG)`
-  for all locale routes.
+- **Static public routes.** Marketing and content pages are pre-rendered at build
+  time via `generateStaticParams()` for `uz`, `ru`, `en`. The home page revalidates
+  every 60 s so newly published courses can appear in previews.
+- **Dynamic data routes.** Academy catalog, course pages, dashboard and admin are
+  rendered per request because they read the database, the session and enrolment
+  state. `next build` output marks them `ƒ (Dynamic)`.
 - **Server Components** render layout, navigation chrome, marketing sections and
   page content. They call `setRequestLocale()` so next-intl can use the locale
   without dynamic hooks.
@@ -37,7 +43,8 @@ theme/locale preferences are written, and no secrets are required.
   - `ThemeToggle`, `ThemeSegmented`, `LocaleSwitcher` (dropdowns)
   - `AiExperience` (tab state)
   - `AcademyExplorer` (category filter)
-  - `ContactForm`, `LoginForm`, `RegisterForm` (react-hook-form)
+  - `ContactForm`, `LoginForm`, `RegisterForm` (react-hook-form + `useActionState`)
+  - admin course/lesson forms and delete confirmations
 - **Providers** live in `app/[locale]/layout.tsx` (`ThemeProvider` →
   `NextIntlClientProvider`). The `<html lang>` attribute follows the route locale.
 
@@ -53,7 +60,7 @@ theme/locale preferences are written, and no secrets are required.
 | Switching | `hooks/use-locale-switch.ts` keeps the current path and query string |
 | SEO | `alternates.languages` per page + `sitemap.ts` alternates |
 
-All three locale files share an identical key tree (373 keys at last check).
+All three locale files share an identical key tree (484 keys at last check).
 `t.raw()` is used for arrays/objects (feature bullet lists, AI panel data, FAQ
 entries, legal sections) so no UI string is hardcoded in a component.
 
@@ -62,9 +69,19 @@ entries, legal sections) so no UI string is hardcoded in a component.
 ```
 app/[locale]/(site)/...   → header + footer chrome (Home, About, Academy, FAQ, …)
 app/[locale]/(auth)/...   → standalone auth shell (no marketing footer)
+app/[locale]/(app)/...    → authenticated dashboard + admin (app shell, sign-out)
 ```
 
 Route groups let each surface own its chrome without affecting URLs.
+
+### Auth gate
+
+`middleware.ts` wraps the next-intl middleware. For paths whose first segment after
+the locale is `dashboard` or `admin`, it checks for the `edunova_session` cookie and
+redirects to `/[locale]/login?next=…` when it is missing. Middleware runs on the
+Edge runtime and cannot open SQLite, so it performs a presence check only. The real
+session lookup (and the admin-role check) happens in `lib/auth.ts` inside the
+protected layout, so a forged cookie still cannot open a dashboard.
 
 ### Not-found handling
 
@@ -98,12 +115,15 @@ components/brand/       lettermark + wordmark
 components/layout/      Container, SiteHeader, MobileNav, SiteFooter
 components/marketing/   landing sections (Hero, Features, AI, Academy, Robotics, …)
 components/academy/     CourseCard, AcademyExplorer
-components/auth/        AuthShell, AuthNotConfigured
+components/admin/       course form, course table, lesson manager
+components/app/         dashboard shell, stat cards
+components/auth/        AuthShell, PasswordField, FormError
 components/legal/       LegalDocument
 components/shared/      SectionHeading, PageHeader, theme & locale switchers
 features/               form behaviour that needs state/validation
 hooks/                  reusable client hooks
-lib/                    utils, site config, demo academy metadata
+lib/                    db, auth, courses, password, rate-limit, form, utils
+actions/                server actions (auth, courses, learning)
 ```
 
 Rule of thumb: `ui/` knows nothing about the product; `marketing/` composes `ui/`
@@ -122,40 +142,67 @@ and translations; `features/` owns form state and validation.
 
 ## 6. Forms & validation
 
-- `react-hook-form` + `zod` via `@hookform/resolvers/zod`.
+- `react-hook-form` + `zod` via `@hookform/resolvers/zod` for the contact form.
+- Auth and admin forms use React 19 `useActionState` against server actions, with
+  the same validation rules enforced again on the server.
 - Schemas are created with `useMemo` so validation messages come from the active
   locale (translated inside the schema).
-- Validation is client-side only; **no network request is issued** in this phase.
+- Every error is returned as a localized code and rendered next to the field or in
+  a `role="alert"` summary.
 - Contact submission composes a `mailto:` URL — deliberate, transparent, and
   documented in the UI ("nothing is stored on our servers").
-- Auth submission validates and then renders `AuthNotConfigured`, which states that
-  Supabase credentials are required (Phase 3). No fake success state.
+- Auth actions reject invalid credentials generically, rate-limit repeated attempts,
+  and never reveal whether an email exists on login.
 
-## 7. Security posture (current)
+## 7. Security posture
 
 - `next.config.ts` sets `X-Content-Type-Options`, `X-Frame-Options: DENY`,
   `Referrer-Policy`, and a restrictive `Permissions-Policy` on all routes.
 - `poweredByHeader: false`, `reactStrictMode: true`.
+- Passwords hashed with scrypt; sessions are random 32-byte ids stored httpOnly and
+  checked server-side on every protected request.
+- Registration cannot self-assign the `admin` role; course mutations re-check the
+  admin role in the action.
+- In-memory rate limiting for login/register (per-process; documented limitation
+  for multi-instance deployments).
 - No third-party scripts, no analytics, no external font fetches (fonts are
   self-hosted through the `geist` package) — nothing to leak to third parties.
-- Secrets are never committed; `.env.example` documents variables only.
-- A strict Content-Security-Policy is deferred to Phase 9 because `next dev`
-  requires inline/eval allowances; it will be added with a nonce-based setup.
+- Secrets are never committed; `.env.example` documents variables only. The
+  administrator password is seeded from the environment, never bundled.
+- A strict Content-Security-Policy is deferred to a later hardening phase because
+  `next dev` requires inline/eval allowances; it will be added with a nonce-based
+  setup.
 
-## 8. SEO & metadata
+## 8. Data layer
+
+- SQLite via the built-in `node:sqlite` module — no native dependency, no external
+  database for local development.
+- File: `frontend/.data/edunova.db` (`DATABASE_PATH` override). Gitignored, along
+  with `-wal` / `-shm` files.
+- Schema: `users`, `sessions`, `courses`, `lessons`, `enrollments`,
+  `lesson_progress` (WAL mode, foreign keys on).
+- Seeding is idempotent: the administrator is created from `ADMIN_*` env vars, and
+  the starter catalog is inserted with deterministic ids only when no courses exist.
+- Query layer: `lib/courses.ts` for reads, server actions for writes. Every write
+  validates input again and checks the caller's role.
+- **Deployment limitation:** a serverless host (Vercel/Netlify) has an ephemeral
+  filesystem, so the SQLite file is not durable there. Use a VPS/container with a
+  volume, or migrate the query layer to PostgreSQL/Turso before production.
+
+## 9. SEO & metadata
 
 - Per-locale `title`/`description` from the `meta` namespace, `metadataBase` from
   `NEXT_PUBLIC_SITE_URL`.
 - `hreflang` alternates + `x-default` → `/uz`.
 - `sitemap.ts` emits all locale × route combinations with language alternates.
-- `robots.ts` disallows future private areas (`/admin`, `/dashboard`, `/teacher`,
-  `/school`, `/api`).
+- `robots.ts` disallows private areas (`/admin`, `/dashboard`, `/teacher`,
+  `/school`, `/api`); public routes remain indexable.
 - `manifest.ts` + PNG/SVG icons enable optional PWA installability.
 - Open Graph/Twitter image: static `public/og.png` (1200×630).
 - FAQ page emits `FAQPage` JSON-LD.
 - Auth and legal pages are `noindex`; legal pages remain `follow`.
 
-## 9. Accessibility
+## 10. Accessibility
 
 - Single `<h1>` per page, ordered heading levels, landmark elements
   (`header`, `nav`, `main`, `footer`).
@@ -166,24 +213,27 @@ and translations; `features/` owns form state and validation.
 - Visible `:focus-visible` ring globally (2px, offset, ring token).
 - Colour contrast targets WCAG AA for body text in both themes.
 
-## 10. Performance
+## 11. Performance
 
-- 103 kB shared First Load JS; no client-side data fetching.
+- ~104 kB shared First Load JS; no client-side data fetching for public pages.
 - Fonts self-hosted and subset by `next/font` (Geist Sans/Mono).
 - Sections are plain markup + CSS; the only heavy client components are forms and
   Radix dropdown/dialog primitives.
 - Images: no raster hero images; textures are CSS gradients/grids.
 
-## 11. Decision log
+## 12. Decision log
 
 | Decision | Rationale |
 | --- | --- |
 | Monorepo folder `frontend/` from day one | FastAPI service and bot arrive as siblings without a disruptive move |
 | Uzbek as default locale | Primary market; RU/EN fully supported |
 | `localePrefix: "always"` | Unambiguous URLs, clean hreflang, no root ambiguity |
-| Static marketing routes | Fast, SEO-friendly, cheap to host; dynamic data comes later |
-| Demo data lives in `lib/academy.ts`, copy in locales | Keeps demo content translatable and clearly separable from future CMS/API data |
-| Honest "not configured" auth | Never simulate success; sets correct expectations before Phase 3 |
+| Static marketing routes, dynamic app routes | Fast, SEO-friendly public pages; database/session-aware pages render per request |
+| SQLite (`node:sqlite`) instead of Supabase for Phase 3 | Removes an external dependency for local development; the query layer is isolated so PostgreSQL can replace it |
+| Admin seeded from env, not hardcoded | Keeps the requested admin login out of the bundle and repository |
+| Middleware checks cookie presence, layout checks the database | Edge middleware cannot open SQLite; the layout performs the authoritative check |
+| Admin-only course authoring | Matches the product requirement; teacher dashboards stay read-only and say so |
+| Demo courses seeded with deterministic ids | Idempotent seeding; demo content stays labelled and separable from admin content |
 | `mailto:` contact | Zero infrastructure, no silent data collection, no fake form endpoint |
 | Catch-all 404 inside the locale segment | Keeps 404 branded and translated; the built-in page has no locale context |
 | No explicit `robots` in the root metadata | Lets Next.js inject `noindex` on 404 responses automatically |

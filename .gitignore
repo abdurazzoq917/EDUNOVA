@@ -17,6 +17,12 @@ next-env.d.ts.bak
 .env.*
 !.env.example
 
+# Local SQLite database (self-hosted auth/courses)
+.data/
+*.db
+*.db-shm
+*.db-wal
+
 # Logs
 *.log
 npm-debug.log*

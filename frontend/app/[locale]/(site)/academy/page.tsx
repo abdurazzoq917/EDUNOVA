@@ -3,6 +3,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AcademyExplorer } from "@/components/academy/academy-explorer";
 import { PageHeader } from "@/components/shared/page-header";
 import { courseCategories, type CourseCategory } from "@/lib/academy";
+import { listPublishedCourses } from "@/lib/courses";
+
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -34,11 +37,12 @@ export default async function AcademyPage({ params, searchParams }: Props) {
 
   const t = await getTranslations("academyPage");
   const { track } = await searchParams;
+  const courses = await listPublishedCourses(locale);
 
   return (
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
-      <AcademyExplorer initialCategory={parseTrack(track)} />
+      <AcademyExplorer courses={courses} initialCategory={parseTrack(track)} />
     </>
   );
 }

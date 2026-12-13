@@ -1,15 +1,20 @@
 import { ArrowRight, Info } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { CourseCard } from "@/components/academy/course-card";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { academyCourses, courseCategories } from "@/lib/academy";
+import { courseCategories } from "@/lib/academy";
+import { listPublishedCourses } from "@/lib/courses";
 
-export function AcademyPreview() {
-  const t = useTranslations("academy");
-  const courses = academyCourses.slice(0, 6);
+interface AcademyPreviewProps {
+  locale: string;
+}
+
+export async function AcademyPreview({ locale }: AcademyPreviewProps) {
+  const t = await getTranslations("academy");
+  const courses = (await listPublishedCourses(locale)).slice(0, 6);
 
   return (
     <section

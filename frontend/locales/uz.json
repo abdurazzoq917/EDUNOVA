@@ -236,7 +236,7 @@
     "eyebrow": "EDUNOVA Akademiyasi",
     "title": "Haqiqiy ko‘nikmalar uchun tuzilgan o‘quv dasturi.",
     "description": "Asoslardan boshlang, so‘ng nima yaratish mumkinligini ko‘rsatadigan loyihalarga o‘ting.",
-    "demoNotice": "Quyidagi kurslar ushbu ko‘rinish uchun namunaviy demo kontent. To‘liq o‘quv dasturlari tasdiqlangan o‘qituvchilar tomonidan e’lon qilinadi.",
+    "demoNotice": "Demo kurslar boshlang‘ich katalogdan. Administrator yangi kurs qo‘shishi va e’lon qilishi mumkin; demo belgisi saqlanadi.",
     "demoBadge": "Demo dastur",
     "categories": {
       "all": "Barcha yo‘nalishlar",
@@ -297,7 +297,7 @@
     "eyebrow": "Akademiya",
     "title": "O‘quv katalogini o‘rganing.",
     "description": "EDUNOVA qaysi yo‘nalishlar atrofida qurilganining namunasi. Har bir o‘quv yo‘li qayerdan boshlanishini ko‘rish uchun yo‘nalish bo‘yicha filtrlang.",
-    "demoNotice": "Bu joriy ko‘rinish uchun demo katalog. Kurs kontenti, darslar va yozilish hali ishga tushmagan.",
+    "demoNotice": "Katalog bazadan olinadi. Demo kurslar belgilangan; administrator tomonidan e’lon qilingan real kurslar ham shu yerda ko‘rinadi.",
     "filterLabel": "Yo‘nalish bo‘yicha filtr",
     "resultCount": "{count} kurs",
     "empty": "Bu yo‘nalishda hozircha kurs yo‘q.",
@@ -426,7 +426,8 @@
       "noAccount": "EDUNOVA’da yangimisiz?",
       "createAccount": "Akkaunt yaratish",
       "show": "Parolni ko‘rsatish",
-      "hide": "Parolni yashirish"
+      "hide": "Parolni yashirish",
+      "submitting": "Kirish…"
     },
     "register": {
       "title": "Akkauntingizni yarating",
@@ -438,24 +439,40 @@
       "role": "Men qo‘shilmoqchiman",
       "roleStudent": "O‘quvchi sifatida",
       "roleTeacher": "O‘qituvchi sifatida",
-      "terms": "Maxfiylik siyosati va foydalanish shartlariga roziman.",
+      "terms": "Roziman:",
       "submit": "Akkaunt yaratish",
       "hasAccount": "Akkauntingiz bormi?",
-      "signIn": "Kirish"
+      "signIn": "Kirish",
+      "confirm": "Parolni tasdiqlang",
+      "confirmHint": "Parolni qayta kiriting.",
+      "show": "Parolni ko‘rsatish",
+      "hide": "Parolni yashirish",
+      "strengthLabel": "Parol kuchi",
+      "strength": {
+        "weak": "Zaif",
+        "fair": "O‘rtacha",
+        "good": "Yaxshi",
+        "strong": "Kuchli"
+      },
+      "privacy": "Maxfiylik siyosati",
+      "and": "va",
+      "termsLink": "foydalanish shartlari",
+      "submitting": "Yaratilmoqda…"
     },
     "validation": {
       "name": "To‘liq ismingizni kiriting.",
       "email": "To‘g‘ri elektron pochta manzilini kiriting.",
       "password": "Kamida 8 ta belgidan foydalaning.",
-      "terms": "Davom etish uchun shartlarni qabul qiling."
+      "terms": "Davom etish uchun shartlarni qabul qiling.",
+      "passwordTooLong": "Parol juda uzun.",
+      "confirm": "Parollar mos kelmadi.",
+      "role": "O‘quvchi yoki o‘qituvchi rolini tanlang."
     },
-    "notConfigured": {
-      "title": "Autentifikatsiya hali ulanmagan",
-      "body": "Ushbu ko‘rinish brend, dizayn tizimi va ommaviy saytga qaratilgan. Akkaunt yaratish Supabase sozlamalaridan so‘ng 3-bosqichda yoqiladi. docs/roadmap.md faylini ko‘ring.",
-      "contact": "Jamoa bilan bog‘lanish",
-      "phase": "Supabase sozlanishini talab qiladi"
-    },
-    "demoNote": "Ko‘rinish versiyasi — hozircha akkaunt yaratilmaydi."
+    "errors": {
+      "invalidCredentials": "Elektron pochta yoki parol noto‘g‘ri.",
+      "emailTaken": "Bu elektron pochta allaqachon ro‘yxatdan o‘tgan.",
+      "rateLimited": "Juda ko‘p urinish. Iltimos, birozdan so‘ng qayta urinib ko‘ring."
+    }
   },
   "about": {
     "metaTitle": "EDUNOVA haqida",
@@ -502,13 +519,13 @@
         "Ko‘p tilli ommaviy veb-sayt",
         "Yorug‘ va qorong‘i mavzular",
         "Moslashuvchan sahifalar va qulay navigatsiya",
-        "Akademiyaning demo katalogi"
+        "Akkauntlar, rollar va himoyalangan panellar",
+        "Kurslar, darslar va taraqqiyotni kuzatish"
       ],
       "nextTitle": "Keyingi qadamlar",
       "next": [
-        "Akkauntlar, rollar va himoyalangan boshqaruv panellari",
-        "Kurslar, darslar va taraqqiyotni kuzatish",
         "Testlar, topshiriqlar va maktab boshqaruvi",
+        "Elektron pochta tasdiqlash va parolni tiklash",
         "Provayderdan mustaqil AI xizmatlari",
         "Telegram hamrohi va bildirishnomalar"
       ],
@@ -661,5 +678,211 @@
     "title": "Bu sahifa xaritadan chiqib ketdi.",
     "description": "Siz izlayotgan sahifa mavjud emas. Keling, o‘qishga qaytamiz.",
     "cta": "Bosh sahifaga"
+  },
+  "dashboard": {
+    "roles": {
+      "student": "O‘quvchi",
+      "teacher": "O‘qituvchi",
+      "admin": "Administrator"
+    },
+    "nav": {
+      "dashboard": "Umumiy",
+      "catalog": "Katalog",
+      "admin": "Admin panel",
+      "label": "Asosiy navigatsiya",
+      "signOut": "Chiqish"
+    },
+    "footer": {
+      "privacy": "Maxfiylik",
+      "terms": "Shartlar"
+    },
+    "subtitle": {
+      "student": "O‘quvchi ish maydoni",
+      "teacher": "O‘qituvchi ish maydoni",
+      "admin": "Administrator ish maydoni"
+    },
+    "welcome": "Xush kelibsiz, {name}",
+    "unverified": {
+      "title": "Elektron pochta tasdiqlanmagan",
+      "body": "Akkaunt yaratildi, lekin bu versiyada tasdiqlash xati yuborilmaydi (SMTP sozlanmagan). Barcha asosiy imkoniyatlar ishlaydi; tasdiqlash keyingi bosqichda qo‘shiladi."
+    },
+    "stats": {
+      "enrolled": "Yozilgan kurslar",
+      "completedLessons": "Bajarilgan darslar",
+      "avgProgress": "O‘rtacha taraqqiyot",
+      "students": "O‘quvchilar",
+      "lessons": "Darslar",
+      "users": "Foydalanuvchilar",
+      "courses": "Kurslar",
+      "enrollments": "Yozilishlar"
+    },
+    "student": {
+      "coursesTitle": "Mening kurslarim",
+      "browse": "Katalogni ko‘rish",
+      "continue": "Davom etish",
+      "lessons": "{done}/{total} dars",
+      "progressLabel": "Kurs taraqqiyoti",
+      "empty": {
+        "title": "Hali kursga yozilmagansiz",
+        "body": "Katalogdan kurs tanlang va o‘qishni bugun boshlang.",
+        "cta": "Kurslarni ko‘rish"
+      }
+    },
+    "teacher": {
+      "noteTitle": "Kurs yaratish administratorlar uchun",
+      "noteBody": "Bu versiyada kurs va darslarni faqat platforma administratori qo‘shadi. Siz e’lon qilingan barcha kurslar bo‘yicha o‘quvchilar va darslar statistikasini ko‘rasiz.",
+      "coursesTitle": "Platformadagi kurslar",
+      "empty": {
+        "title": "Hozircha kurs biriktirilmagan",
+        "body": "Administrator kurs yaratib, uni sizga biriktirishi mumkin.",
+        "cta": "Katalogni ko‘rish"
+      },
+      "rowMeta": "{lessons} dars · {students} o‘quvchi",
+      "open": "Ochish"
+    },
+    "admin": {
+      "quickTitle": "Tezkor havolalar",
+      "coursesLink": "Kurslarni boshqarish",
+      "coursesHint": "Kurs qo‘shish, tahrirlash va e’lon qilish",
+      "usersLink": "Foydalanuvchilar",
+      "usersHint": "Ro‘yxatdan o‘tgan akkauntlarni ko‘rish",
+      "note": "Kurslarni faqat administratorlar yaratadi. O‘qituvchi profillari kurslarni ko‘radi, lekin tahrirlay olmaydi."
+    }
+  },
+  "course": {
+    "backToCatalog": "Katalogga qaytish",
+    "draft": "Qoralama",
+    "draftNote": "Bu kurs hali e’lon qilinmagan. Uni faqat administrator ko‘radi.",
+    "lessonsTitle": "Darslar",
+    "lessonsHint": "Yozilgandan so‘ng darslarni bajarilgan deb belgilang.",
+    "lessonsEmpty": "Bu kursda hali dars yo‘q.",
+    "minutes": "{minutes} daqiqa",
+    "markComplete": "{title} darsini bajarilgan deb belgilash",
+    "markIncomplete": "{title} darsini bajarilmagan deb belgilash",
+    "adminTitle": "Administrator ko‘rinishi",
+    "adminBody": "Bu kursni tahrirlash, dars qo‘shish yoki e’lon qilish uchun boshqaruv paneliga o‘ting.",
+    "adminCta": "Kursni tahrirlash",
+    "teacherTitle": "O‘qituvchi ko‘rinishi",
+    "teacherBody": "Kurs yaratish va tahrirlash administratorlar uchun. Siz kurs taraqqiyotini kuzatishingiz mumkin.",
+    "backToDashboard": "Ish maydoniga qaytish",
+    "loginTitle": "O‘qishni boshlash uchun kiring",
+    "loginBody": "Kursga yozilish va dars taraqqiyotini saqlash uchun akkauntingizga kiring.",
+    "loginCta": "Kirish",
+    "registerCta": "Akkaunt yaratish",
+    "enrolledTitle": "Siz bu kursga yozilgansiz",
+    "progressLabel": "Kurs taraqqiyoti",
+    "completedCount": "{completed}/{total} dars bajarildi",
+    "enrolledHint": "Darslarni bajarilgan deb belgilash uchun ro‘yxatdagi bandga bosing.",
+    "enrollTitle": "Kursga yozilish",
+    "enrollBody": "Kursni bepul boshlang va taraqqiyotingizni kuzatib boring.",
+    "enrollCta": "Kursga yozilish"
+  },
+  "admin": {
+    "eyebrow": "Boshqaruv paneli",
+    "title": "Administrator boshqaruvi",
+    "subtitle": "Kurslar, darslar va foydalanuvchilarni bitta joydan boshqaring.",
+    "stats": {
+      "coursesHint": "E’lon qilingan / jami",
+      "users": "Foydalanuvchilar",
+      "courses": "Kurslar",
+      "enrollments": "Yozilishlar",
+      "lessons": "Darslar"
+    },
+    "courses": {
+      "title": "Kurslar",
+      "subtitle": "Kurs qo‘shing, tahrirlang, e’lon qiling yoki o‘chiring.",
+      "new": "Yangi kurs",
+      "empty": "Hali kurs yo‘q. Birinchi kursni qo‘shing.",
+      "columns": {
+        "course": "Kurs",
+        "category": "Yo‘nalish",
+        "lessons": "Darslar",
+        "students": "O‘quvchilar",
+        "status": "Holat",
+        "actions": "Amallar"
+      },
+      "published": "E’lon qilingan",
+      "draft": "Qoralama",
+      "demo": "Demo",
+      "edit": "Tahrirlash",
+      "publish": "E’lon qilish",
+      "unpublish": "Bekor qilish",
+      "delete": "O‘chirish",
+      "confirmDelete": "O‘chirishni tasdiqlang",
+      "cancel": "Bekor qilish",
+      "footnote": "Demo kurslar boshlang‘ich katalogdan meros. O‘chirilgan kursni tiklab bo‘lmaydi.",
+      "backToList": "Kurslar ro‘yxatiga qaytish",
+      "viewPublic": "Ommaviy sahifa"
+    },
+    "users": {
+      "title": "Foydalanuvchilar",
+      "subtitle": "Ro‘yxatdan o‘tgan barcha akkauntlar.",
+      "columns": {
+        "user": "Foydalanuvchi",
+        "role": "Rol",
+        "locale": "Til",
+        "verified": "Tasdiqlangan",
+        "joined": "Qo‘shilgan"
+      },
+      "verifiedYes": "Ha",
+      "verifiedNo": "Yo‘q",
+      "note": "Bu versiyada elektron pochta tasdiqlash yuborilmaydi; yangi akkauntlar tasdiqlanmagan holda ko‘rsatiladi."
+    },
+    "form": {
+      "createTitle": "Yangi kurs qo‘shish",
+      "createSubtitle": "Kurs kontenti uch tilda kiritiladi. O‘zbekcha sarlavha va tavsif majburiy.",
+      "contentTitle": "Kurs kontenti",
+      "contentHint": "Rus va ingliz tillari ixtiyoriy; bo‘sh bo‘lsa o‘zbekcha matn ishlatiladi.",
+      "titleUz": "Sarlavha (o‘zbekcha)",
+      "titleRu": "Sarlavha (ruscha)",
+      "titleEn": "Sarlavha (inglizcha)",
+      "summaryUz": "Qisqa tavsif (o‘zbekcha)",
+      "summaryRu": "Qisqa tavsif (ruscha)",
+      "summaryEn": "Qisqa tavsif (inglizcha)",
+      "descriptionUz": "To‘liq tavsif (o‘zbekcha)",
+      "descriptionRu": "To‘liq tavsif (ruscha)",
+      "descriptionEn": "To‘liq tavsif (inglizcha)",
+      "settingsTitle": "Sozlamalar",
+      "category": "Yo‘nalish",
+      "level": "Daraja",
+      "hours": "Soat",
+      "published": "Holat",
+      "publishedHint": "Darhol e’lon qilish",
+      "saving": "Saqlanmoqda…",
+      "submitCreate": "Kurs yaratish",
+      "submitSave": "O‘zgarishlarni saqlash",
+      "cancel": "Bekor qilish",
+      "errors": {
+        "title": "Sarlavha 3 dan 120 belgi oralig‘ida bo‘lishi kerak.",
+        "summary": "Qisqa tavsif 5 dan 400 belgi oralig‘ida bo‘lishi kerak.",
+        "category": "To‘g‘ri yo‘nalishni tanlang.",
+        "level": "To‘g‘ri darajani tanlang.",
+        "hours": "Soat 0 dan 1000 gacha bo‘lishi kerak.",
+        "description": "Tavsif 4000 belgidan oshmasligi kerak."
+      }
+    },
+    "lessons": {
+      "title": "Darslar",
+      "subtitle": "Jami {count} dars.",
+      "empty": "Hali dars qo‘shilmagan.",
+      "minutes": "{minutes} daqiqa",
+      "delete": "Darsni o‘chirish",
+      "addTitle": "Dars qo‘shish",
+      "titleUz": "Nomi (o‘zbekcha)",
+      "titleRu": "Nomi (ruscha)",
+      "titleEn": "Nomi (inglizcha)",
+      "duration": "Davomiyligi (daqiqa)",
+      "add": "Dars qo‘shish"
+    },
+    "errors": {
+      "forbidden": "Bu amal faqat administratorlar uchun.",
+      "notFound": "Kurs topilmadi."
+    },
+    "accessDenied": {
+      "title": "Ruxsat yo‘q",
+      "body": "Bu bo‘lim faqat platforma administratori uchun.",
+      "back": "Ish maydoniga qaytish"
+    },
+    "scopeNote": "Bu versiyada kurslar, darslar va foydalanuvchilar SQLite’da saqlanadi. Email tasdiqlash, parolni tiklash, maktab moduli va AI hali ulanmagan — ular yo‘l xaritasida."
   }
 }
